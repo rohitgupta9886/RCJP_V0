@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}UPPSC Case Tracker | {{ org_name }}{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="container">
+    <span class="badge badge-amber">RECRUITMENT TRANSPARENCY LEDGER</span>
+    <h1 class="mt-1">{{ bi('UPPSC Recruitment & Reservation Case Tracker', 'UPPSC भर्ती एवं आरक्षण केस ट्रैकर') }}</h1>
+    <p>{{ bi('Track UPPSC examination cycles, stage-wise migration disputes, appellate proceedings, and cutoff records.', 'UPPSC परीक्षा चक्र, चरण-वार माइग्रेशन विवाद, अपीलीय कार्यवाही और कटऑफ अभिलेख ट्रैक करें।') }}</p>
+  </div>
+</div>
+
+<section class="section section-soft-blue">
+  <div class="container">
+    <form
+      method="get"
+      action="/case-tracker/"
+      data-hx-form="true"
+      data-hx-target="#case-list-container"
+      class="card card-accent mb-2"
+    >
+      <div class="grid grid-3">
+        <div class="form-group form-group-flush">
+          <label for="q">{{ bi('Search Exam or Advt. No.', 'परीक्षा या विज्ञापन संख्या खोजें') }}</label>
+          <input type="text" id="q" name="q" value="{{ q }}" placeholder="PCS, RO/ARO, A-1/E-1...">
+        </div>
+        <div class="form-group form-group-flush">
+          <label for="year">{{ bi('Recruitment Year', 'भर्ती वर्ष') }}</label>
+          <input type="text" id="year" name="year" value="{{ year }}" placeholder="2024">
+        </div>
+        <div class="form-group form-group-flush form-actions-end">
+          <button type="submit" class="btn btn-blue">{{ bi('Filter Cases', 'फ़िल्टर करें') }}</button>
+        </div>
+      </div>
+    </form>
+
+    <div id="case-list-container">
+      {% include "transparency/_case_list.html" %}
+    </div>
+  </div>
+</section>
+{% endblock %}

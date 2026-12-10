@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Login | {{ org_name }}{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="container">
+    <span class="badge badge-blue">SECURE PORTAL ACCESS</span>
+    <h1 class="mt-1">{{ bi('Portal Login', 'पोर्टल लॉगिन') }}</h1>
+    <p>{{ bi('Sign in to access your membership ID card, candidate forum, or reviewer/admin tools.', 'अपने सदस्यता कार्ड, अभ्यर्थी चर्चा मंच या समीक्षक टूल्स के लिए लॉगिन करें।') }}</p>
+  </div>
+</div>
+
+<section class="section section-soft-blue">
+  <div class="container container-sm">
+    {% if error == 'invalid_credentials' %}
+      <div class="callout callout-danger">{{ bi('Invalid email or password.', 'अमान्य ईमेल या पासवर्ड।') }}</div>
+    {% elif error == 'account_locked' %}
+      <div class="callout callout-danger">{{ bi('Account temporarily locked due to repeated failed attempts. Try again in 15 minutes.', 'कई असफल प्रयासों के कारण खाता अस्थायी रूप से लॉक है। 15 मिनट बाद पुनः प्रयास करें।') }}</div>
+    {% endif %}
+
+    <div class="card card-accent">
+      <form method="post" action="/accounts/login/">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <div class="form-group">
+          <label for="email">{{ bi('Email Address', 'ईमेल पता') }}</label>
+          <input type="email" id="email" name="email" placeholder="you@example.com" required>
+        </div>
+        <div class="form-group">
+          <label for="password">{{ bi('Password', 'पासवर्ड') }}</label>
+          <input type="password" id="password" name="password" placeholder="Enter your password" required>
+        </div>
+        <button type="submit" class="btn btn-primary">{{ t('nav_login') }}</button>
+      </form>
+      <p class="mt-2 text-sm text-muted">
+        {{ bi('New aspirant or supporter?', 'नए अभ्यर्थी या समर्थक हैं?') }}
+        <a href="/accounts/register/"><strong>{{ bi('Create an account →', 'खाता बनाएं →') }}</strong></a>
+      </p>
+    </div>
+  </div>
+</section>
+{% endblock %}

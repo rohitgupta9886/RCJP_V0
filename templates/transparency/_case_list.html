@@ -1,0 +1,19 @@
+<div class="grid grid-2">
+  {% for c in cases %}
+  <article class="card card-accent card-interactive">
+    <div class="flex-between">
+      <span class="badge badge-blue">{{ c.advertisement_no }} ({{ c.recruitment_year }})</span>
+      <span class="badge badge-amber">{{ c.appeal_status }}</span>
+    </div>
+    <h3 class="mt-1"><a href="/case-tracker/{{ c.slug }}">{{ bi(c.exam_name, c.exam_name_hi) }}</a></h3>
+    <p class="text-sm"><strong>{{ bi('Stage:', 'चरण:') }}</strong> {{ c.stage }}</p>
+    <p>{{ bi(c.dispute_summary_en, c.dispute_summary_hi) }}</p>
+    <p class="text-sm text-muted">
+      <strong>{{ bi('Verified Update:', 'सत्यापित अपडेट:') }}</strong> {{ c.verified_update_date.strftime('%d %b %Y') }}
+    </p>
+    <a href="/case-tracker/{{ c.slug }}" class="btn btn-secondary btn-sm">{{ bi('View Case Details →', 'विवरण देखें →') }}</a>
+  </article>
+  {% else %}
+  <p class="text-muted">{{ bi('No recruitment cases matched your filter.', 'कोई भर्ती मामला नहीं मिला।') }}</p>
+  {% endfor %}
+</div>

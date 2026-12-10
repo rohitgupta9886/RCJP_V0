@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}{{ org_name }} | {{ org_tagline }}{% endblock %}</title>
+  <meta name="description" content="{% block meta_description %}{{ t('hero_desc') }}{% endblock %}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Poppins:wght@500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/app.css?v=20261210c">
+  {% block extra_head %}{% endblock %}
+</head>
+
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <div class="header-top">
+        <a href="/" class="brand-logo-link" aria-label="{{ org_name }} — {{ org_tagline }}">
+          <img src="/static/img/rcjp-logo.png?v=20261209i" alt="{{ org_name }} — {{ org_tagline }}"
+            class="brand-logo-left">
+        </a>
+
+        <div class="header-right-actions">
+          <a href="/" class="header-action-btn {% if active_path == '/' %}active{% endif %}">{{ t('nav_home') }}</a>
+          <a href="/about/" class="header-action-btn {% if active_path.startswith('/about') %}active{% endif %}">{{
+            t('nav_about') }}</a>
+          <a href="/connect/" class="header-action-btn {% if active_path.startswith('/connect') %}active{% endif %}">{{
+            bi('Contact Us', 'संपर्क करें') }}</a>
+          <a href="/membership/"
+            class="header-pill-btn {% if active_path.startswith('/membership') %}active{% endif %}">{{
+            t('nav_membership') }}</a>
+
+          <div class="lang-switch" role="group" aria-label="Language switcher">
+            <a href="{{ active_path }}?lang=en" class="lang-opt {% if lang == 'en' %}active{% endif %}">EN</a>
+            <a href="{{ active_path }}?lang=hi" class="lang-opt {% if lang == 'hi' %}active{% endif %}">हिन्दी</a>
+          </div>
+
+          {% if current_user %}
+          <form method="post" action="/accounts/logout/" class="flex-inline">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+            <button type="submit" class="header-action-btn">{{ t('nav_logout') }} ({{ current_user.full_name.split()[0]
+              }})</button>
+          </form>
+          {% else %}
+          <a href="/accounts/login/"
+            class="header-action-btn {% if active_path.startswith('/accounts/login') %}active{% endif %}">{{
+            t('nav_login') }}</a>
+          {% endif %}
+
+          <button id="mobile-menu-toggle" class="hamburger-btn" type="button" aria-expanded="false"
+            aria-controls="primary-nav">
+            ☰ Menu
+          </button>
+        </div>
+      </div>
+
+      <nav id="primary-nav" class="nav-bar" aria-label="Primary Navigation">
+        <ul class="nav-list">
+          <li class="nav-item"><a
+              class="nav-link {% if active_path.startswith('/understand-migration') %}active{% endif %}"
+              href="/understand-migration/">{{ t('nav_migration') }}</a></li>
+          <li class="nav-item"><a class="nav-link {% if active_path.startswith('/case-tracker') %}active{% endif %}"
+              href="/case-tracker/">{{ t('nav_case_tracker') }}</a></li>
+
+          <li class="nav-item">
+            <button type="button"
+              class="nav-link {% if active_path.startswith('/know-the-law') or active_path.startswith('/judgments') or active_path.startswith('/government-orders') %}active{% endif %}"
+              data-dropdown-toggle="dd-legal">
+              {{ t('nav_law') }} ▾
+            </button>
+            <div id="dd-legal" class="dropdown-menu">
+              <a href="/know-the-law/">{{ t('nav_law') }} &amp; FAQs</a>
+              <a href="/judgments/">{{ t('nav_judgments') }}</a>
+              <a href="/government-orders/">{{ t('nav_gos') }}</a>
+              <a href="/ai-assistant/">{{ bi('AI Legal Assistant', 'AI विधिक सहायक') }}</a>
+            </div>
+          </li>
+
+          <li class="nav-item"><a class="nav-link {% if active_path.startswith('/demands') %}active{% endif %}"
+              href="/demands/">{{ t('nav_demands') }}</a></li>
+          <li class="nav-item"><a
+              class="nav-link nav-urgent {% if active_path.startswith('/report-case') %}active{% endif %}"
+              href="/report-case/">{{ t('nav_report') }}</a></li>
+          <li class="nav-item"><a class="nav-link {% if active_path.startswith('/petitions') %}active{% endif %}"
+              href="/petitions/">{{ t('nav_petitions') }}</a></li>
+          <li class="nav-item"><a class="nav-link {% if active_path.startswith('/forum') %}active{% endif %}"
+              href="/forum/">{{ t('nav_forum') }}</a></li>
+          <li class="nav-item"><a class="nav-link {% if active_path.startswith('/updates') %}active{% endif %}"
+              href="/updates/">{{ t('nav_updates') }}</a></li>
+          <li class="nav-item"><a class="nav-link {% if active_path.startswith('/ai-assistant') %}active{% endif %}"
+              href="/ai-assistant/">{{ bi('AI Assistant', 'AI सहायक') }}</a></li>
+
+          {% if current_user and (is_reviewer or is_editor or is_admin) %}
+          <li class="nav-item"><a class="nav-link {% if active_path.startswith('/admin') %}active{% endif %}"
+              href="/admin/">{{ t('nav_admin') }}</a></li>
+          {% endif %}
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="grid grid-3">
+        <div>
+          <h4>{{ org_name }}</h4>
+          <p class="text-sm footer-tagline">{{ org_tagline }}</p>
+          <p class="text-sm footer-values">TRUST &bull; UNITY &bull; EQUALITY &bull; TRANSPARENCY &bull; JUSTICE</p>
+          <p class="text-sm">{{ t('hero_desc') }}</p>
+        </div>
+        <div>
+          <h4>Transparency &amp; Legal Library</h4>
+          <p><a href="/understand-migration/">{{ t('nav_migration') }}</a></p>
+          <p><a href="/case-tracker/">{{ t('nav_case_tracker') }}</a></p>
+          <p><a href="/judgments/">{{ t('nav_judgments') }}</a> &middot; <a href="/government-orders/">{{ t('nav_gos')
+              }}</a></p>
+          <p><a href="/know-the-law/">{{ t('nav_law') }} &amp; FAQs</a></p>
+        </div>
+        <div>
+          <h4>Civic Action &amp; Organization</h4>
+          <p><a href="/report-case/">{{ t('nav_report') }}</a> &middot; <a href="/petitions/">{{ t('nav_petitions')
+              }}</a></p>
+          <p><a href="/demands/">{{ t('nav_demands') }}</a> &middot; <a href="/updates/">{{ t('nav_updates') }}</a></p>
+          <p><a href="/about/">{{ t('nav_about') }} &amp; District Network</a></p>
+          <p><a href="/membership/">{{ t('nav_membership') }} &amp; Digital ID</a> &middot; <a href="/forum/">{{
+              t('nav_forum') }}</a></p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>{{ t('legal_banner') }}</p>
+        <p>&copy; 2026 {{ org_name }} ({{ org_tagline }}). Public-Interest Merit Migration &amp; Reservation
+          Transparency Platform.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/static/js/app.js?v=20261209"></script>
+  {% block extra_scripts %}{% endblock %}
+</body>
+
+</html>

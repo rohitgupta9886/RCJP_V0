@@ -1,0 +1,161 @@
+{% extends "base.html" %}
+{% block title %}Admin &amp; Analytics Portal | {{ org_name }}{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="container">
+    <span class="badge badge-amber">ROLE: {{ current_user.role | upper }}</span>
+    <h1 class="mt-1">{{ bi('Administration, Moderation & Analytics Portal', 'प्रशासन, मॉडरेशन एवं विश्लेषण पोर्टल') }}
+    </h1>
+  </div>
+</div>
+
+<section class="section section-soft-blue">
+  <div class="container">
+    {% if msg %}
+    <div class="callout callout-success">Action completed: <strong>{{ msg }}</strong></div>
+    {% endif %}
+
+    <div class="grid grid-4 mb-2">
+      <div class="stat-card stat-coral">
+        <div class="stat-value">{{ analytics.total_grievances }}</div>
+        <div class="stat-label">Total Grievances ({{ analytics.verified_grievances }} verified)</div>
+      </div>
+      <div class="stat-card stat-teal">
+        <div class="stat-value">{{ analytics.total_members }}</div>
+        <div class="stat-label">Registered Members</div>
+      </div>
+      <div class="stat-card stat-purple">
+        <div class="stat-value">{{ analytics.total_signatures }}</div>
+        <div class="stat-label">Petition Signatures</div>
+      </div>
+      <div class="stat-card stat-indigo">
+        <div class="stat-value">{{ analytics.recruitment_cases_tracked }}</div>
+        <div class="stat-label">Cases Tracked</div>
+      </div>
+    </div>
+
+    <div class="btn-group mb-2">
+      <a href="/admin/export/grievances.csv" class="btn btn-teal btn-sm">Export Anonymized Grievances CSV</a>
+      <a href="/admin/ai/" class="btn btn-primary btn-sm">AI Knowledge Centre &amp; Operations</a>
+    </div>
+
+    <div class="grid grid-2">
+      <div class="card card-accent">
+        <h2>Broadcast Notification</h2>
+        <form method="post" action="/admin/broadcasts">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+          <div class="form-group">
+            <label for="b_title_en">Title (English)</label>
+            <input type="text" id="b_title_en" name="title_en" required>
+          </div>
+          <div class="form-group">
+            <label for="b_title_hi">Title (Hindi)</label>
+            <input type="text" id="b_title_hi" name="title_hi">
+          </div>
+          <div class="form-group">
+            <label for="b_msg_en">Message (English)</label>
+            <textarea id="b_msg_en" name="message_en" rows="3" required></textarea>
+          </div>
+          <div class="form-group">
+            <label for="b_target">Target Audience</label>
+            <select id="b_target" name="target_role">
+              <option value="all">All Users &amp; Public Updates</option>
+              <option value="member">Registered Members</option>
+              <option value="district_coordinator">District Coordinators</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary btn-sm">Send Broadcast</button>
+        </form>
+      </div>
+
+      <div class="card card-emerald">
+        <h2>Publish Official Announcement</h2>
+        <form method="post" action="/admin/announcements">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+          <div class="form-group">
+            <label for="a_cat">Category</label>
+            <input type="text" id="a_cat" name="category" value="Court Update">
+          </div>
+          <div class="form-group">
+            <label for="a_title">Title (English)</label>
+            <input type="text" id="a_title" name="title_en" required>
+          </div>
+          <div class="form-group">
+            <label for="a_body">Body (English)</label>
+            <textarea id="a_body" name="body_en" rows="3" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-blue btn-sm">Publish Announcement</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="card card-purple mt-3">
+      <h2>Candidate Grievance Review Queue</h2>
+      <div class="table-wrap mt-1">
+        <table>
+          <thead>
+            <tr>
+              <th>Tracking Code</th>
+              <th>Exam / Stage</th>
+              <th>Category</th>
+              <th>Status</th>
+              <th>Review Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for g in grievances %}
+            <tr>
+              <td class="font-mono text-sm">{{ g.tracking_code }}</td>
+              <td>{{ g.exam_name }} ({{ g.recruitment_stage }})</td>
+              <td>{{ g.category }}</td>
+              <td><span class="badge badge-amber">{{ g.status }}</span></td>
+              <td>
+                <form method="post" action="/admin/grievances/{{ g.id }}/review" class="flex-inline">
+                  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                  <select name="status" style="width:auto;">
+                    <option value="under_review" {% if g.status=='under_review' %}selected{% endif %}>under_review
+                    </option>
+                    <option value="verified" {% if g.status=='verified' %}selected{% endif %}>verified</option>
+                    <option value="needs_info" {% if g.status=='needs_info' %}selected{% endif %}>needs_info</option>
+                    <option value="resolved" {% if g.status=='resolved' %}selected{% endif %}>resolved</option>
+                    <option value="rejected" {% if g.status=='rejected' %}selected{% endif %}>rejected</option>
+                  </select>
+                  <input type="text" name="reviewer_notes" placeholder="Note..." value="{{ g.reviewer_notes }}"
+                    style="width:160px;">
+                  <label class="checkbox-label">
+                    <input type="checkbox" name="is_public_anonymized" value="true" {% if g.is_public_anonymized
+                      %}checked{% endif %} class="checkbox-input"> Public
+                  </label>
+                  <button type="submit" class="btn btn-blue btn-sm">Save</button>
+                </form>
+              </td>
+            </tr>
+            {% else %}
+            <tr>
+              <td colspan="5" class="text-muted">No grievances submitted yet.</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    {% if reports %}
+    <div class="card card-amber mt-3">
+      <h2>Reported Forum Posts</h2>
+      {% for r in reports %}
+      <div class="flex-between list-divider">
+        <span>Report #{{ r.id }} (Post #{{ r.post_id }}): {{ r.reason }}</span>
+        <form method="post" action="/admin/forum/reports/{{ r.id }}/resolve" class="flex-inline">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+          <button type="submit" name="action" value="hide_post" class="btn btn-primary btn-sm">Hide Post</button>
+          <button type="submit" name="action" value="dismiss" class="btn btn-secondary btn-sm">Dismiss</button>
+        </form>
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

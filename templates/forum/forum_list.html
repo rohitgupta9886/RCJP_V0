@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}Candidate Discussion Forum | {{ org_name }}{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="container">
+    <span class="badge badge-purple">MODERATED COMMUNITY SPACE</span>
+    <h1 class="mt-1">{{ bi('Moderated Candidate Discussion Forum', 'संयमित अभ्यर्थी चर्चा मंच') }}</h1>
+    <p>{{ bi('Evidence-based discussion on UPPSC notifications, cutoffs, and reservation law.', 'UPPSC अधिसूचनाओं, कटऑफ और आरक्षण कानून पर प्रमाण-आधारित चर्चा।') }}</p>
+  </div>
+</div>
+
+<section class="section section-lavender">
+  <div class="container">
+    {% if error == 'invalid_topic' %}
+      <div class="callout callout-danger">{{ bi('Topic title and body are too short.', 'विषय शीर्षक और विवरण बहुत छोटा है।') }}</div>
+    {% endif %}
+
+    <div class="grid grid-2">
+      <div>
+        <h2 class="section-title">{{ bi('Active Topics', 'सक्रिय चर्चा विषय') }}</h2>
+        <div class="mt-2">
+          {% for topic in topics %}
+          <article class="card card-accent card-interactive mb-2">
+            <span class="badge badge-blue">{{ topic.category }}</span>
+            <h3 class="mt-1"><a href="/forum/topics/{{ topic.id }}">{{ topic.title }}</a></h3>
+            <p>{{ topic.body[:180] }}{% if topic.body|length > 180 %}...{% endif %}</p>
+            <p class="text-sm text-muted">
+              By {{ topic.author.full_name if topic.author else 'Member' }} &middot; {{ topic.created_at.strftime('%d %b %Y') }}
+            </p>
+          </article>
+          {% else %}
+          <p class="text-muted">{{ bi('No discussion topics yet. Start the first topic!', 'अभी कोई चर्चा विषय नहीं है। पहला विषय प्रारंभ करें!') }}</p>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div class="card card-amber">
+        <h2>{{ bi('Start a New Discussion', 'नई चर्चा प्रारंभ करें') }}</h2>
+        {% if current_user %}
+        <form method="post" action="/forum/topics">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+          <div class="form-group">
+            <label for="category">{{ bi('Category', 'श्रेणी') }}</label>
+            <select id="category" name="category">
+              <option value="UPPSC PCS">UPPSC PCS</option>
+              <option value="RO/ARO">RO/ARO</option>
+              <option value="MRC & Section 3(6)">MRC &amp; Section 3(6)</option>
+              <option value="Horizontal Reservation">Horizontal Reservation</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="title">{{ bi('Topic Title', 'विषय शीर्षक') }}</label>
+            <input type="text" id="title" name="title" minlength="5" placeholder="Clear, respectful topic title" required>
+          </div>
+          <div class="form-group">
+            <label for="body">{{ bi('Discussion Details', 'चर्चा का विवरण') }}</label>
+            <textarea id="body" name="body" rows="4" minlength="10" placeholder="Share factual context or questions..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">{{ bi('Publish Topic', 'विषय प्रकाशित करें') }}</button>
+        </form>
+        {% else %}
+        <p>{{ bi('Please login to start or reply to a discussion topic.', 'चर्चा प्रारंभ करने या उत्तर देने हेतु कृपया लॉगिन करें।') }}</p>
+        <a href="/accounts/login/" class="btn btn-blue">{{ t('nav_login') }}</a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

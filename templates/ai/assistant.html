@@ -1,0 +1,187 @@
+{% extends "base.html" %}
+{% block title %}AI Legal Assistant &amp; Verified Search | {{ org_name }}{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="container">
+    <span class="badge badge-amber">LANGGRAPH BILINGUAL AI &bull; {{ indexed_docs_count }} VERIFIED SOURCES
+      INDEXED</span>
+    <h1 class="mt-1">{{ bi('AI Legal & Reservation Migration Assistant', 'AI विधिक एवं आरक्षण माइग्रेशन सहायक') }}</h1>
+    <p>{{ bi(
+      'Ask questions about UPPSC reservation rules, Meritorious Reserved Category (MRC) migration, court orders, and
+      verified statutory provisions in Hindi or English.',
+      'UPPSC आरक्षण नियमों, मेधावी आरक्षित वर्ग (MRC) माइग्रेशन, न्यायालय आदेशों और सत्यापित विधिक प्रावधानों के बारे
+      में हिंदी या अंग्रेजी में पूछें।'
+      ) }}</p>
+  </div>
+</div>
+
+<section class="section section-ivory">
+  <div class="container">
+    <div class="callout callout-warning mb-2">
+      <strong>{{ bi('Verification & Legal Accuracy Notice:', 'सत्यापन एवं विधिक सटीकता सूचना:') }}</strong>
+      {{ bi(
+      'AI answers are strictly grounded in human-verified indexed documents and distinguish Single Judge decisions,
+      Division Bench judgments, interim orders, Government Orders, and pending appeals. Where live LLM keys are not
+      enabled or verified evidence is absent, no answer is fabricated.',
+      'AI उत्तर केवल मानव-सत्यापित दस्तावेज़ों पर आधारित हैं और एकल पीठ, खंडपीठ, अंतरिम रोक, शासनादेश और विचाराधीन
+      अपीलों के बीच स्पष्ट अंतर रखते हैं।'
+      ) }}
+    </div>
+
+    <div class="grid grid-2">
+      <!-- AI Legal Assistant Chat + SSE Streaming + Feedback -->
+      <div class="card card-accent">
+        <h2>{{ bi('Ask About Migration & UPPSC Law', 'माइग्रेशन व UPPSC कानून पर पूछें') }}</h2>
+        <div class="btn-group mb-1">
+          <button type="button" class="btn btn-secondary btn-sm ai-chip"
+            data-q="What is meritorious reserved category (MRC) migration in UPPSC?">Ask About MRC Migration</button>
+          <button type="button" class="btn btn-secondary btn-sm ai-chip"
+            data-q="What was the UPPSC Office Memorandum dated 9 January 2020?">9 Jan 2020 OM</button>
+          <button type="button" class="btn btn-secondary btn-sm ai-chip"
+            data-q="What did the Allahabad High Court decide on stage-wise migration appeals?">HC Appeal Status</button>
+          <button type="button" class="btn btn-secondary btn-sm ai-chip"
+            data-q="आरक्षण में ऊर्ध्वाधर और क्षैतिज आरक्षण में क्या अंतर है?">हिंदी प्रश्न</button>
+        </div>
+
+        <form id="ai-chat-form">
+          <div class="form-group">
+            <label for="ai-query-input">{{ bi('Your Question (English or हिन्दी)', 'आपका प्रश्न (अंग्रेज़ी या हिन्दी)')
+              }}</label>
+            <textarea id="ai-query-input" rows="3" required
+              placeholder="{{ bi('e.g. Can an OBC candidate migrate to an open category seat?', 'उदा. क्या OBC अभ्यर्थी ओपन कैटेगरी सीट पर माइग्रेट कर सकता है?') }}"></textarea>
+          </div>
+          <div class="btn-group">
+            <button type="submit" class="btn btn-primary">{{ bi('Ask AI Assistant', 'AI सहायक से पूछें') }}</button>
+            <button type="button" id="ai-stream-btn" class="btn btn-teal">{{ bi('Stream Response (SSE)', 'लाइव स्ट्रीम
+              उत्तर') }}</button>
+          </div>
+        </form>
+
+        <div id="ai-chat-status" class="text-sm mt-1"></div>
+        <div id="ai-chat-response" class="ai-answer-card mt-2" style="display:none;">
+          <div class="ai-answer-header">
+            <span class="badge badge-blue">{{ bi('Direct Answer', 'सीधा उत्तर') }}</span>
+            <span id="ai-meta-badge" class="badge badge-amber"></span>
+          </div>
+          <div id="ai-answer-body" class="ai-rich-body"></div>
+
+          <!-- Interactive Simple Explanation Follow-up Prompt -->
+          <div id="ai-simple-prompt" class="ai-followup-prompt" style="display:none;">
+            <div id="ai-simple-prompt-text" class="ai-followup-question">
+              {{ bi('Do you want a Simple Explanation (with easy examples)?', 'क्या आप इसका सरल स्पष्टीकरण (आसान उदाहरण
+              सहित) चाहते हैं?') }}
+            </div>
+            <div class="btn-group">
+              <button type="button" id="ai-yes-simple-btn" class="btn btn-primary btn-sm">{{ bi('Yes, Explain Simply',
+                'हाँ, सरल भाषा में समझाएं') }}</button>
+              <button type="button" id="ai-no-simple-btn" class="btn btn-secondary btn-sm">{{ bi('No, Thanks', 'नहीं,
+                धन्यवाद') }}</button>
+            </div>
+          </div>
+          <div id="ai-simple-declined" class="text-sm text-muted mt-1" style="display:none;"></div>
+
+          <!-- Generated Simple Explanation Box -->
+          <div id="ai-simple-box" class="ai-simple-card" style="display:none;">
+            <div class="ai-answer-header">
+              <span class="badge badge-purple">{{ bi('Simple Explanation & Easy Example', 'सरल स्पष्टीकरण एवं आसान
+                उदाहरण') }}</span>
+            </div>
+            <div id="ai-simple-body" class="ai-rich-body"></div>
+          </div>
+
+          <div id="ai-feedback-bar" class="btn-group mt-2" style="display:none;">
+            <span class="text-sm">{{ bi('Rate answer accuracy:', 'उत्तर की सटीकता:') }}</span>
+            <button type="button" class="btn btn-teal btn-sm ai-fb-btn" data-rating="5">{{ bi('Helpful', 'उपयोगी')
+              }}</button>
+            <button type="button" class="btn btn-secondary btn-sm ai-fb-btn" data-rating="1">{{ bi('Needs Review',
+              'सुधार आवश्यक') }}</button>
+            <span id="ai-fb-status" class="text-sm text-muted"></span>
+          </div>
+
+          <h4 class="mt-2">{{ bi('Verified Sources', 'सत्यापित स्रोत') }}</h4>
+          <ol id="ai-citations-list" class="ai-citations-pointwise"></ol>
+        </div>
+      </div>
+
+      <!-- Verified AI Document Search & Deterministic Recruitment Analyzer -->
+      <div class="card card-purple">
+        <h2>{{ bi('Search Court Judgments & GOs with AI', 'AI द्वारा सत्यापित निर्णय एवं शासनादेश खोजें') }}</h2>
+        <form id="ai-search-form" class="mb-2">
+          <div class="form-group">
+            <label for="ai-search-input">{{ bi('Keyword or Legal Provision', 'कीवर्ड या विधिक प्रावधान') }}</label>
+            <input type="text" id="ai-search-input" required minlength="2"
+              placeholder="1994 Act, 9 January 2020, Single Judge...">
+          </div>
+          <button type="submit" class="btn btn-teal btn-sm">{{ bi('Search Verified Index', 'सत्यापित ज्ञान भंडार में
+            खोजें') }}</button>
+        </form>
+        <div id="ai-search-results" class="text-sm"></div>
+
+        <hr style="margin: 1.5rem 0; border-color: #E2E8F0;">
+        <h3>{{ bi('Quick Recruitment Cutoff & Vacancy Check', 'त्वरित भर्ती कटऑफ एवं रिक्ति जांच') }}</h3>
+        <form id="ai-recruit-form">
+          <div class="form-group">
+            <label for="ai-recruit-input">{{ bi('Paste category cutoff lines (deterministic Python math)', 'श्रेणीवार
+              कटऑफ डेटा लिखें (सटीक पायथन गणना)') }}</label>
+            <textarea id="ai-recruit-input" rows="3"
+              placeholder="Open: 110&#10;OBC: 118&#10;SC: 102&#10;EWS: 112"></textarea>
+          </div>
+          <button type="submit" class="btn btn-secondary btn-sm">{{ bi('Run Deterministic Analysis', 'विश्लेषण चलाएं')
+            }}</button>
+        </form>
+        <div id="ai-recruit-chart" class="mt-2" style="display:none;"></div>
+        <pre id="ai-recruit-output" class="text-sm mt-1"
+          style="white-space: pre-wrap; background:#FAF9F6; padding:0.75rem; display:none;"></pre>
+      </div>
+    </div>
+
+    {% if current_user %}
+    <div class="grid grid-2 mt-3">
+      <div class="card card-emerald">
+        <h3>{{ bi('Member AI Candidate Grievance Support', 'सदस्य AI शिकायत मसौदा सहायक') }}</h3>
+        <form id="ai-grievance-form">
+          <div class="form-group">
+            <label for="ai-grievance-input">{{ bi('Describe your UPPSC/recruitment concern for structured draft review',
+              'अपनी भर्ती संबंधी समस्या लिखें') }}</label>
+            <textarea id="ai-grievance-input" rows="3" minlength="10" required
+              placeholder="UPPSC PCS 2024 Preliminary cutoff clarification regarding merit migration..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-sm">{{ bi('Generate Private Grievance Draft', 'निजी शिकायत
+            मसौदा तैयार करें') }}</button>
+        </form>
+        <div id="ai-grievance-output" class="text-sm mt-1" style="white-space: pre-wrap;"></div>
+
+        <h4 class="mt-2">{{ bi('My Saved Grievance Drafts', 'मेरे सहेजे गए शिकायत मसौदे') }}</h4>
+        <ul class="text-sm">
+          {% for d in user_drafts %}
+          <li>Draft #{{ d.id }} ({{ d.language | upper }}) &mdash; <strong>{{ d.status }}</strong></li>
+          {% else %}
+          <li class="text-muted">No AI grievance drafts yet.</li>
+          {% endfor %}
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>{{ bi('My Saved Legal Answers & Conversations', 'मेरी सहेजी गई AI बातचीत') }}</h3>
+        <ul class="text-sm" id="saved-threads-list">
+          {% for c in user_conversations %}
+          <li style="margin-bottom:6px;">
+            <button type="button" class="btn btn-secondary btn-sm load-thread-btn" data-thread="{{ c.thread_id }}">
+              {{ c.title[:50] }}
+            </button>
+            <span class="text-muted">({{ c.active_module }}, {{ c.language }})</span>
+          </li>
+          {% else %}
+          <li class="text-muted">No saved conversations yet.</li>
+          {% endfor %}
+        </ul>
+        <div id="loaded-thread-view" class="text-sm mt-2" style="white-space: pre-wrap;"></div>
+      </div>
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+<script src="/static/js/ai_assistant.js?v=20261210d" defer></script>
+{% endblock %}

@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Digital Membership Card {{ member.member_code }} | {{ org_name }}{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="container">
+    <span class="badge badge-emerald">CRYPTOGRAPHICALLY VERIFIED ID CARD</span>
+    <h1 class="mt-1">{{ bi('Digital Membership ID Card', 'डिजिटल सदस्यता पहचान पत्र') }}</h1>
+    <p class="font-mono">{{ member.member_code }}</p>
+  </div>
+</div>
+
+<section class="section section-soft-blue">
+  <div class="container container-md">
+    <div class="id-card">
+      <div class="id-card-header">
+        <div>
+          <div class="id-card-org">{{ org_name }}</div>
+          <div class="id-card-tag">{{ org_tagline }}</div>
+          <div class="id-card-sub">{{ t('platform_subtitle') }}</div>
+        </div>
+        <span class="badge badge-emerald">VERIFIED MEMBER</span>
+      </div>
+
+      <div class="id-card-body">
+        <div>
+          <span class="badge badge-blue font-mono">{{ member.member_code }}</span>
+          <h2 class="mt-1 mb-1">{{ member.full_name }}</h2>
+          <p class="text-sm"><strong>Role:</strong> {{ member.membership_tier }}</p>
+          <p class="text-sm"><strong>District:</strong> {{ member.district }}</p>
+          <p class="text-sm"><strong>Category Focus:</strong> <span class="badge badge-purple">{{ member.category_interest }}</span></p>
+          <p class="text-sm"><strong>Status:</strong> <span class="badge badge-emerald">{{ member.status | upper }}</span></p>
+          <p class="text-sm text-muted"><strong>Issued:</strong> {{ member.created_at.strftime('%d %b %Y') }}</p>
+        </div>
+
+        <div class="id-card-qr-wrap">
+          <img src="{{ qr_uri }}" alt="QR Verification Code for {{ member.member_code }}" class="id-card-qr">
+          <div class="text-sm text-muted mt-1"><strong>Scan to Verify Authenticity</strong></div>
+        </div>
+      </div>
+
+      <div class="id-card-footer">
+        <strong>Legal Clarity:</strong> Public-interest platform membership ID card. Does not imply an officially registered political party unless registration is formally completed.
+      </div>
+    </div>
+
+    <div class="btn-group mt-2">
+      <a href="/membership/card/{{ member.member_code }}/pdf?sig={{ sig }}" class="btn btn-primary">
+        {{ bi('Download Official PDF ID Card', 'आधिकारिक PDF पहचान पत्र डाउनलोड करें') }}
+      </a>
+      <a href="/membership/verify/{{ member.member_code }}?sig={{ verify_sig }}" class="btn btn-teal">
+        {{ bi('Verify QR Authenticity', 'QR सत्यापन जांचें') }}
+      </a>
+    </div>
+  </div>
+</section>
+{% endblock %}

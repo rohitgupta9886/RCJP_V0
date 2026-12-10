@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Register Account | {{ org_name }}{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="container">
+    <span class="badge badge-emerald">ASPIRANT &amp; CITIZEN ACCOUNT</span>
+    <h1 class="mt-1">{{ bi('Create Aspirant / Supporter Account', 'अभ्यर्थी / समर्थक खाता बनाएं') }}</h1>
+  </div>
+</div>
+
+<section class="section section-lavender">
+  <div class="container container-sm">
+    {% if error == 'email_exists' %}
+      <div class="callout callout-warning">{{ bi('An account with this email already exists.', 'इस ईमेल से खाता पहले से मौजूद है।') }}</div>
+    {% elif error == 'invalid_input' %}
+      <div class="callout callout-danger">{{ bi('Please provide valid details (password must be at least 8 characters).', 'कृपया वैध विवरण दर्ज करें (पासवर्ड कम से कम 8 अक्षरों का हो)।') }}</div>
+    {% endif %}
+
+    <div class="card card-purple">
+      <form method="post" action="/accounts/register/">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <div class="form-group">
+          <label for="full_name">{{ bi('Full Name', 'पूरा नाम') }}</label>
+          <input type="text" id="full_name" name="full_name" placeholder="Your full name" required>
+        </div>
+        <div class="form-group">
+          <label for="email">{{ bi('Email Address', 'ईमेल') }}</label>
+          <input type="email" id="email" name="email" placeholder="you@example.com" required>
+        </div>
+        <div class="form-group">
+          <label for="password">{{ bi('Password (min 8 characters)', 'पासवर्ड (न्यूनतम 8 अक्षर)') }}</label>
+          <input type="password" id="password" name="password" minlength="8" placeholder="At least 8 characters" required>
+        </div>
+        <div class="grid grid-2">
+          <div class="form-group">
+            <label for="district">{{ bi('District', 'जिला') }}</label>
+            <input type="text" id="district" name="district" placeholder="e.g. Prayagraj">
+          </div>
+          <div class="form-group">
+            <label for="phone">{{ bi('Phone (Optional)', 'फ़ोन (वैकल्पिक)') }}</label>
+            <input type="text" id="phone" name="phone" placeholder="+91-XXXXXXXXXX">
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary">{{ bi('Register Account', 'पंजीकरण करें') }}</button>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}

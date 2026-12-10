@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Know the Law &amp; Legal FAQs | {{ org_name }}{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="container">
+    <span class="badge badge-purple">STATUTORY &amp; CONSTITUTIONAL KNOWLEDGE BASE</span>
+    <h1 class="mt-1">{{ bi('Know the Law & Legal FAQs', 'कानून जानें एवं विधिक प्रश्नोत्तरी') }}</h1>
+    <p>{{ bi('Uttar Pradesh Public Services (Reservation for SC, ST and OBC) Act, 1994, Constitutional Equality Provisions, and Verified FAQs.', 'उत्तर प्रदेश लोक सेवा आरक्षण अधिनियम, 1994, संवैधानिक समानता प्रावधान और सत्यापित प्रश्नोत्तरी।') }}</p>
+  </div>
+</div>
+
+<section class="section section-soft-blue">
+  <div class="container">
+    <span class="section-kicker kicker-indigo">{{ bi('Primary Statutes', 'प्रमुख अधिनियम एवं प्रावधान') }}</span>
+    <h2 class="section-title">{{ bi('Statutory & Constitutional Framework', 'वैधानिक एवं संवैधानिक ढांचा') }}</h2>
+    <div class="grid grid-2 mt-2">
+      {% for art in articles %}
+      <article class="card card-accent">
+        <span class="badge badge-blue">{{ art.section_code }}</span>
+        <h3 class="mt-1">{{ bi(art.title_en, art.title_hi) }}</h3>
+        <p>{{ bi(art.body_en, art.body_hi) }}</p>
+        {% if art.citation %}<p class="text-sm text-muted"><strong>Citation:</strong> {{ art.citation }}</p>{% endif %}
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section-lavender">
+  <div class="container">
+    <span class="section-kicker">{{ bi('Informational Clarity', 'विधिक स्पष्टीकरण') }}</span>
+    <h2 class="section-title">{{ bi('Frequently Asked Legal Questions (FAQ)', 'अक्सर पूछे जाने वाले विधिक प्रश्न') }}</h2>
+    <div class="grid grid-1 mt-2">
+      {% for faq in faqs %}
+      <div class="card card-amber">
+        <span class="badge badge-amber">{{ faq.category }}</span>
+        <h3 class="mt-1">{{ bi(faq.question_en, faq.question_hi) }}</h3>
+        <p>{{ bi(faq.answer_en, faq.answer_hi) }}</p>
+        {% if faq.legal_disclaimer_note %}
+        <p class="text-sm text-muted"><em>{{ faq.legal_disclaimer_note }}</em></p>
+        {% endif %}
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

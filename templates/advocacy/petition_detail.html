@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% block title %}{{ petition.title_en }} | {{ org_name }}{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="container">
+    <span class="badge badge-emerald">VOLUNTARY CITIZEN PETITION</span>
+    <h1 class="mt-1">{{ bi(petition.title_en, petition.title_hi) }}</h1>
+    <p>{{ bi('Target Authority:', 'लक्षित प्राधिकरण:') }} {{ petition.target_authority }}</p>
+  </div>
+</div>
+
+<section class="section section-ivory">
+  <div class="container">
+    {% if signed %}
+    <div class="callout callout-success">
+      <strong>{{ bi('Thank you!', 'धन्यवाद!') }}</strong>
+      {{ bi('Your voluntary signature has been recorded.', 'आपका स्वैच्छिक हस्ताक्षर दर्ज कर लिया गया है।') }}
+    </div>
+    {% elif error == 'already_signed' %}
+    <div class="callout callout-warning">{{ bi('This email has already signed this petition.', 'यह ईमेल पहले ही इस
+      याचिका पर हस्ताक्षर कर चुका है।') }}</div>
+    {% elif error == 'consent_required' %}
+    <div class="callout callout-danger">{{ bi('You must confirm voluntary consent to sign.', 'हस्ताक्षर करने के लिए
+      स्वैच्छिक सहमति की पुष्टि आवश्यक है।') }}</div>
+    {% elif error == 'invalid_input' %}
+    <div class="callout callout-danger">{{ bi('Please provide a valid name, email, and district.', 'कृपया वैध नाम, ईमेल
+      और जिला दर्ज करें।') }}</div>
+    {% endif %}
+
+    <div class="grid grid-2">
+      <div class="card card-accent">
+        <span class="badge badge-blue">{{ sig_count }} {{ bi('Verified Voluntary Signatures', 'सत्यापित स्वैच्छिक
+          हस्ताक्षर') }}</span>
+        <h2 class="mt-1">{{ bi('Petition Text', 'याचिका का मूल पाठ') }}</h2>
+        <p>{{ bi(petition.full_text_en, petition.full_text_hi) }}</p>
+        <div class="callout callout-purple">
+          <strong>{{ bi('Voluntary Participation Notice:', 'स्वैच्छिक भागीदारी सूचना:') }}</strong>
+          {{ bi(petition.voluntary_notice_en, petition.voluntary_notice_hi) }}
+        </div>
+
+        <h3 class="mt-2">{{ bi('Recent Signatories', 'हालिया हस्ताक्षरकर्ता') }}</h3>
+        <ul>
+          {% for s in recent_sigs %}
+          <li class="text-sm"><strong>{{ s.signer_name }}</strong> ({{ s.district }}){% if s.comment %} &mdash; "{{
+            s.comment }}"{% endif %}</li>
+          {% else %}
+          <li class="text-sm text-muted">Be the first to sign voluntarily.</li>
+          {% endfor %}
+        </ul>
+      </div>
+
+      <div class="card card-amber">
+        <h2>{{ bi('Sign Voluntarily', 'स्वैच्छिक हस्ताक्षर करें') }}</h2>
+        {% if petition.is_open %}
+        <form method="post" action="/petitions/{{ petition.slug }}/sign">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+          <div class="form-group">
+            <label for="signer_name">{{ bi('Full Name', 'पूरा नाम') }}</label>
+            <input type="text" id="signer_name" name="signer_name" required>
+          </div>
+          <div class="form-group">
+            <label for="email">{{ bi('Email (used only to prevent duplicate signatures)', 'ईमेल (केवल दोहराव रोकने
+              हेतु)') }}</label>
+            <input type="email" id="email" name="email" required>
+          </div>
+          <div class="form-group">
+            <label for="district">{{ bi('District', 'जिला') }}</label>
+            <input type="text" id="district" name="district" required>
+          </div>
+          <div class="form-group">
+            <label for="comment">{{ bi('Optional Note', 'वैकल्पिक टिप्पणी') }}</label>
+            <textarea id="comment" name="comment" rows="3" maxlength="400"></textarea>
+          </div>
+          <div class="form-group">
+            <label class="checkbox-label">
+              <input type="checkbox" name="consent_confirmed" value="true" required class="checkbox-input">
+              <span>{{ bi('I confirm that I am signing this petition voluntarily.', 'मैं पुष्टि करता/करती हूं कि मैं इस
+                याचिका पर स्वेच्छा से हस्ताक्षर कर रहा/रही हूं।') }}</span>
+            </label>
+          </div>
+          <button type="submit" class="btn btn-primary">{{ bi('Submit Voluntary Signature', 'स्वैच्छिक हस्ताक्षर जमा
+            करें') }}</button>
+        </form>
+        {% else %}
+        <p class="text-muted">This petition is currently closed.</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

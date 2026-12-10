@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}Latest Updates &amp; Events | {{ org_name }}{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="container">
+    <span class="badge badge-emerald">VERIFIED BULLETINS &amp; EVENTS</span>
+    <h1 class="mt-1">{{ bi('Latest Verified Updates, Broadcasts & Events', 'नवीनतम सत्यापित अपडेट, प्रसारण एवं कार्यक्रम') }}</h1>
+    <p>{{ bi('Official organizational announcements, judicial hearing summaries, and public awareness meetings.', 'आधिकारिक घोषणाएं, सुनवाई सारांश एवं जन-जागरूकता बैठकें।') }}</p>
+  </div>
+</div>
+
+<section class="section section-ivory">
+  <div class="container">
+    <h2 class="section-title">{{ bi('Verified Announcements', 'सत्यापित घोषणाएं') }}</h2>
+    <div class="grid grid-2 mt-2">
+      {% for a in announcements %}
+      <article class="card card-emerald card-interactive">
+        <span class="badge badge-emerald">{{ a.category }} &middot; Verified</span>
+        <h3 class="mt-1">{{ bi(a.title_en, a.title_hi) }}</h3>
+        <p>{{ bi(a.body_en, a.body_hi) }}</p>
+        <p class="text-sm text-muted">{{ a.published_at.strftime('%d %b %Y') }}</p>
+      </article>
+      {% else %}
+      <p class="text-muted">No announcements published yet.</p>
+      {% endfor %}
+    </div>
+
+    {% if broadcasts %}
+    <h2 class="section-title mt-3">{{ bi('Public Notification Broadcasts', 'सार्वजनिक अधिसूचना प्रसारण') }}</h2>
+    <div class="grid grid-2 mt-2">
+      {% for b in broadcasts %}
+      <div class="card card-amber">
+        <span class="badge badge-amber">Broadcast</span>
+        <h3 class="mt-1">{{ bi(b.title_en, b.title_hi) }}</h3>
+        <p>{{ bi(b.message_en, b.message_hi) }}</p>
+        <p class="text-sm text-muted">{{ b.created_at.strftime('%d %b %Y') }}</p>
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+<section class="section section-soft-blue">
+  <div class="container">
+    <h2 class="section-title">{{ bi('Upcoming Events & Meetings', 'आगामी कार्यक्रम एवं बैठकें') }}</h2>
+    <div class="grid grid-2 mt-2">
+      {% for ev in events %}
+      <div class="card card-purple card-interactive">
+        <span class="badge badge-purple">{{ ev.mode }}</span>
+        <h3 class="mt-1">{{ bi(ev.title_en, ev.title_hi) }}</h3>
+        <p>{{ bi(ev.description_en, ev.description_hi) }}</p>
+        <p class="text-sm"><strong>{{ bi('Date:', 'दिनांक:') }}</strong> {{ ev.event_date.strftime('%d %b %Y, %I:%M %p') }} | <strong>{{ bi('Location:', 'स्थान:') }}</strong> {{ ev.location }}</p>
+      </div>
+      {% else %}
+      <p class="text-muted">No upcoming events scheduled.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

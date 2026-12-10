@@ -1,0 +1,211 @@
+{% extends "base.html" %}
+{% block title %}Understand Merit Migration | {{ org_name }}{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="container">
+    <span class="badge badge-purple">SECTION 5 &middot; BILINGUAL CONSTITUTIONAL &amp; LEGAL EXPLAINER</span>
+    <h1 class="mt-1">{{ bi('UNDERSTAND MERIT MIGRATION', 'मेरिट माइग्रेशन को समझें') }}</h1>
+    <p>{{ bi('Clear, legally responsible explanation of open merit pools, MRC eligibility, relaxation rules, recruitment stages, and vertical/horizontal reservation.', 'ओपन मेरिट पूल, MRC पात्रता, छूट के नियम, भर्ती चरण तथा ऊर्ध्वाधर/क्षैतिज आरक्षण की स्पष्ट एवं विधिक व्याख्या।') }}</p>
+  </div>
+</div>
+
+<section class="section section-ivory">
+  <div class="container">
+    <div class="card card-purple mb-2">
+      <span class="badge badge-purple">5.1 &middot; Open Merit Pool</span>
+      <h2 class="mt-1">{{ bi('What is an Open / Unreserved Category?', 'ओपन / अनारक्षित श्रेणी क्या है?') }}</h2>
+      <p>
+        {{ bi(
+          'An open/unreserved category is an open merit pool open to all candidates purely on merit — it is NOT a reservation exclusively for candidates from the unreserved social category.',
+          'ओपन/अनारक्षित श्रेणी विशुद्ध मेरिट पर आधारित एक खुला मेरिट पूल है — यह केवल अनारक्षित सामाजिक वर्ग के अभ्यर्थियों के लिए आरक्षित कोटा नहीं है।'
+        ) }}
+      </p>
+      <p>
+        {{ bi(
+          'Any eligible candidate from EWS, OBC, SC, or ST categories may be considered for an open vacancy in accordance with applicable merit standards and recruitment rules.',
+          'EWS, OBC, SC या ST वर्ग का कोई भी योग्य अभ्यर्थी लागू मेरिट मानकों और भर्ती नियमों के अनुसार अनारक्षित रिक्ति पर विचार किए जाने का पात्र हो सकता है।'
+        ) }}
+      </p>
+    </div>
+
+    <div class="card card-emerald mb-2">
+      <span class="badge badge-emerald">5.2 &middot; MRC Eligibility</span>
+      <h2 class="mt-1">{{ bi('What is Meritorious Reserved Category (MRC)?', 'मेधावी आरक्षित वर्ग (MRC) क्या है?') }}</h2>
+      <p>
+        {{ bi(
+          'A reserved-category candidate who obtains marks equal to or above the open-category qualifying standard may be eligible for consideration against an open vacancy, subject to applicable statutory law and migration rules.',
+          'आरक्षित वर्ग का वह अभ्यर्थी जो ओपन श्रेणी के मानक के बराबर या उससे अधिक अंक प्राप्त करता है, लागू कानून एवं माइग्रेशन शर्तों के अधीन ओपन रिक्ति पर विचार के योग्य हो सकता है।'
+        ) }}
+      </p>
+      <div class="callout callout-warning">
+        <strong>{{ bi('Important Nuance on Relaxations:', 'छूट (Relaxation) से जुड़ा महत्वपूर्ण विधिक बिंदु:') }}</strong>
+        {{ bi(
+          'Eligibility can depend on whether the candidate availed relaxations and the specific nature of those relaxations (e.g., application fee concession vs. age relaxation or relaxed qualifying marks). There is NO universal rule that every concession always disqualifies a candidate from open merit.',
+          'पात्रता इस बात पर निर्भर कर सकती है कि अभ्यर्थी ने कोई छूट ली है या नहीं और उस छूट की प्रकृति क्या है (जैसे आवेदन शुल्क छूट बनाम आयु या न्यूनतम अंक छूट)। ऐसा कोई सार्वभौमिक नियम नहीं है कि प्रत्येक छूट सदैव अभ्यर्थी को अयोग्य बनाती है।'
+        ) }}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-lavender" id="simulator">
+  <div class="container">
+    <div class="card card-amber">
+      <span class="badge badge-amber">5.3 &middot; Interactive Visual Simulator</span>
+      <h2 class="mt-1">{{ bi('Interactive Migration Illustration & Simulator', 'इंटरैक्टिव माइग्रेशन उदाहरण एवं सिमुलेटर') }}</h2>
+      <div class="callout callout-purple">
+        <strong>{{ bi('Illustrative Notice:', 'उदाहरणात्मक सूचना:') }}</strong>
+        {{ bi(
+          'The default table below (Open Cutoff: 110) is purely illustrative and NOT an actual UPPSC examination result. Adjust values below to explore how MRC migration and reserved-vacancy adjustment conceptually work.',
+          'नीचे दिया गया उदाहरण (ओपन कटऑफ: 110) केवल समझाने हेतु उदाहरणात्मक है, वास्तविक UPPSC परिणाम नहीं। आप नीचे मान बदलकर अवधारणा समझ सकते हैं।'
+        ) }}
+      </div>
+
+      <form
+        method="post"
+        action="/understand-migration/simulate"
+        data-hx-form="true"
+        data-hx-target="#simulator-results"
+        class="mt-2"
+      >
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <div class="grid grid-3">
+          <div class="form-group">
+            <label for="open_cutoff">{{ bi('Illustrative Open Cutoff', 'उदाहरणात्मक ओपन कटऑफ') }}</label>
+            <input type="number" id="open_cutoff" name="open_cutoff" value="{{ sim.open_cutoff | int }}" step="1" min="0" max="2000">
+          </div>
+          <div class="form-group">
+            <label for="open_vacancies">{{ bi('Illustrative Open Seats', 'उदाहरणात्मक ओपन सीटें') }}</label>
+            <input type="number" id="open_vacancies" name="open_vacancies" value="{{ sim.open_vacancies }}" min="1" max="50">
+          </div>
+          <div class="form-group">
+            <label for="cand_d_marks">Candidate D (ST) {{ bi('Marks', 'अंक') }}</label>
+            <input type="number" id="cand_d_marks" name="cand_d_marks" value="105" step="1" min="0" max="2000">
+          </div>
+        </div>
+
+        <div class="grid grid-2">
+          <div class="form-group">
+            <label for="cand_b_marks">Candidate B (OBC) {{ bi('Marks & Relaxation', 'अंक एवं छूट') }}</label>
+            <div class="grid grid-2">
+              <input type="number" id="cand_b_marks" name="cand_b_marks" value="125" step="1" min="0" max="2000">
+              <select name="cand_b_relax">
+                <option value="none">{{ bi('No Relaxation', 'कोई छूट नहीं') }}</option>
+                <option value="fee_only">{{ bi('Fee Concession Only', 'केवल शुल्क छूट') }}</option>
+                <option value="age_or_qualifying_marks">{{ bi('Age / Qualifying Marks Relaxation', 'आयु / अर्हता अंक छूट') }}</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="cand_c_marks">Candidate C (SC) {{ bi('Marks & Relaxation', 'अंक एवं छूट') }}</label>
+            <div class="grid grid-2">
+              <input type="number" id="cand_c_marks" name="cand_c_marks" value="118" step="1" min="0" max="2000">
+              <select name="cand_c_relax">
+                <option value="none">{{ bi('No Relaxation', 'कोई छूट नहीं') }}</option>
+                <option value="fee_only">{{ bi('Fee Concession Only', 'केवल शुल्क छूट') }}</option>
+                <option value="age_or_qualifying_marks">{{ bi('Age / Qualifying Marks Relaxation', 'आयु / अर्हता अंक छूट') }}</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-3">
+          <div class="form-group">
+            <label for="custom_name">{{ bi('Optional Extra Candidate Name', 'वैकल्पिक अतिरिक्त अभ्यर्थी नाम') }}</label>
+            <input type="text" id="custom_name" name="custom_name" placeholder="e.g. Candidate E">
+          </div>
+          <div class="form-group">
+            <label for="custom_cat">{{ bi('Category', 'श्रेणी') }}</label>
+            <select id="custom_cat" name="custom_cat">
+              <option value="EWS">EWS</option>
+              <option value="OBC">OBC</option>
+              <option value="SC">SC</option>
+              <option value="ST">ST</option>
+              <option value="General">General</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="custom_marks">{{ bi('Marks & Relaxation', 'अंक एवं छूट') }}</label>
+            <div class="grid grid-2">
+              <input type="number" id="custom_marks" name="custom_marks" value="115" step="1">
+              <select name="custom_relax">
+                <option value="none">No Relaxation</option>
+                <option value="fee_only">Fee Only</option>
+                <option value="age_or_qualifying_marks">Age/Marks</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary">{{ bi('Run Illustrative Simulation', 'उदाहरणात्मक सिमुलेशन चलाएं') }}</button>
+      </form>
+
+      <div id="simulator-results" class="mt-3">
+        {% include "education/_simulator_result.html" %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-soft-blue">
+  <div class="container">
+    <div class="card card-accent mb-2">
+      <span class="badge badge-blue">5.4 &middot; Recruitment Stages</span>
+      <h2 class="mt-1">{{ bi('Migration Across Recruitment Stages', 'भर्ती के विभिन्न चरणों में माइग्रेशन') }}</h2>
+      <div class="callout callout-danger">
+        <strong>{{ bi('Central Legal Question:', 'केंद्रीय विधिक प्रश्न:') }}</strong>
+        {{ bi(
+          'At what stage should eligible meritorious reserved-category candidates be considered in the open merit list under the governing UPPSC recruitment rules and applicable judicial decisions?',
+          'लागू UPPSC भर्ती नियमों एवं न्यायिक निर्णयों के अंतर्गत योग्य मेधावी आरक्षित वर्ग के अभ्यर्थियों पर किस चरण पर ओपन मेरिट सूची में विचार किया जाना चाहिए?'
+        ) }}
+        <p class="mt-1 text-sm">
+          {{ bi(
+            'Note: Because stage-wise migration in multi-stage exams is currently subject to appellate proceedings, this platform does not present a disputed position as a closed universal answer.',
+            'नोट: बहु-स्तरीय परीक्षाओं में चरण-वार माइग्रेशन का विषय अपीलीय कार्यवाहियों के अधीन होने के कारण, यह मंच किसी विवादास्पद व्याख्या को अंतिम उत्तर के रूप में प्रस्तुत नहीं करता।'
+          ) }}
+        </p>
+      </div>
+
+      <div class="stage-stepper">
+        <div class="stage-step">
+          <span class="stage-num">1</span>
+          <h3>{{ bi('Preliminary Examination', 'प्रारंभिक परीक्षा') }}</h3>
+          <p class="text-sm">{{ bi('Screening stage determining shortlisting for Mains. Key issue: whether open migration applies at screening itself.', 'मुख्य परीक्षा हेतु छंटनी चरण। मुख्य प्रश्न: क्या छंटनी स्तर पर ही ओपन माइग्रेशन लागू होता है।') }}</p>
+        </div>
+        <div class="stage-step">
+          <span class="stage-num">2</span>
+          <h3>{{ bi('Main Written Examination', 'मुख्य लिखित परीक्षा') }}</h3>
+          <p class="text-sm">{{ bi('Evaluates candidates for interview shortlisting. Distinction arises between qualifying ratio and final merit.', 'साक्षात्कार हेतु छंटनी। यहां छंटनी अनुपात और अंतिम मेरिट के बीच अंतर उत्पन्न होता है।') }}</p>
+        </div>
+        <div class="stage-step">
+          <span class="stage-num">3</span>
+          <h3>{{ bi('Interview / Personality Test', 'साक्षात्कार / व्यक्तित्व परीक्षण') }}</h3>
+          <p class="text-sm">{{ bi('Interview marks combine with Mains marks to form the aggregate final merit score.', 'साक्षात्कार के अंक मुख्य परीक्षा के अंकों के साथ जुड़कर अंतिम समग्र मेरिट बनाते हैं।') }}</p>
+        </div>
+        <div class="stage-step">
+          <span class="stage-num stage-num-teal">4</span>
+          <h3>{{ bi('Final Selection & Appointment', 'अंतिम चयन एवं नियुक्ति') }}</h3>
+          <p class="text-sm">{{ bi('Under Section 3(6) of UP Act 4 of 1994, open-merit MRC candidates count against open seats without reducing reserved quota vacancies.', 'यूपी अधिनियम 1994 की धारा 3(6) के अनुसार अंतिम चयन में ओपन मेरिट MRC अभ्यर्थी अनारक्षित सीट पर गिने जाते हैं।') }}</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card card-emerald">
+      <span class="badge badge-emerald">5.5 &middot; Interlocking Architecture</span>
+      <h2 class="mt-1">{{ bi('Vertical and Horizontal Reservation', 'ऊर्ध्वाधर (Vertical) एवं क्षैतिज (Horizontal) आरक्षण') }}</h2>
+      <div class="grid grid-2 mt-1">
+        <div class="callout callout-purple callout-flush">
+          <h3>{{ bi('Vertical Reservation (Social Categories)', 'ऊर्ध्वाधर आरक्षण (सामाजिक श्रेणियां)') }}</h3>
+          <p>{{ bi('Applies to Scheduled Castes (SC), Scheduled Tribes (ST), Other Backward Classes (OBC), and Economically Weaker Sections (EWS) alongside the Open/Unreserved merit pool.', 'अनुसूचित जाति (SC), अनुसूचित जनजाति (ST), अन्य पिछड़ा वर्ग (OBC) और आर्थिक रूप से कमजोर वर्ग (EWS) पर ओपन मेरिट पूल के साथ लागू होता है।') }}</p>
+        </div>
+        <div class="callout callout-success callout-flush">
+          <h3>{{ bi('Horizontal Reservation (Special Compartments)', 'क्षैतिज आरक्षण (विशेष उप-श्रेणियां)') }}</h3>
+          <p>{{ bi('Applies across vertical categories for Women, Persons with Benchmark Disabilities (PwBD), Ex-Servicemen, and Dependents of Freedom Fighters (DFF). Adjusted compartmentalized within respective vertical categories.', 'महिला, दिव्यांगजन, भूतपूर्व सैनिक और स्वतंत्रता संग्राम सेनानी आश्रितों के लिए लागू होता है और संबंधित ऊर्ध्वाधर श्रेणियों के भीतर समायोजित किया जाता है।') }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Verify Membership ID | {{ org_name }}{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="container">
+    <span class="badge badge-emerald">QR AUTHENTICITY CHECK</span>
+    <h1 class="mt-1">{{ bi('Membership ID Verification', 'सदस्यता पहचान पत्र सत्यापन') }}</h1>
+  </div>
+</div>
+
+<section class="section section-ivory">
+  <div class="container container-sm">
+    {% if is_valid and member %}
+    <div class="callout callout-success">
+      <h2>✓ {{ bi('Verified Digital Membership ID', 'सत्यापित डिजिटल सदस्यता आईडी') }}</h2>
+      <p><strong>Member ID:</strong> <span class="font-mono">{{ member.member_code }}</span></p>
+      <p><strong>Name:</strong> {{ member.full_name }}</p>
+      <p><strong>Role:</strong> {{ member.membership_tier }}</p>
+      <p><strong>District:</strong> {{ member.district }}</p>
+      <p><strong>Status:</strong> {{ member.status | upper }}</p>
+    </div>
+    {% else %}
+    <div class="callout callout-danger">
+      <h2>✕ {{ bi('Verification Failed', 'सत्यापन असफल') }}</h2>
+      <p>{{ bi('The membership ID or cryptographic QR signature could not be verified.', 'सदस्यता आईडी या क्रिप्टोग्राफ़िक हस्ताक्षर सत्यापित नहीं हो सका।') }}</p>
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Public Petitions | {{ org_name }}{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="container">
+    <span class="badge badge-emerald">DEMOCRATIC PARTICIPATION</span>
+    <h1 class="mt-1">{{ bi('Voluntary Public Petitions', 'स्वैच्छिक जन-याचिकाएं') }}</h1>
+    <p>{{ bi('Voluntary citizen and aspirant petitions seeking transparent reservation implementation and timely cutoff disclosures.', 'पारदर्शी आरक्षण अनुपालन और समयबद्ध कटऑफ प्रकाशन हेतु स्वैच्छिक जन-याचिकाएं।') }}</p>
+  </div>
+</div>
+
+<section class="section section-lavender">
+  <div class="container">
+    <div class="grid grid-2">
+      {% for p in petitions %}
+      <article class="card card-purple card-interactive">
+        <div class="flex-between">
+          <span class="badge {% if p.is_open %}badge-emerald{% else %}badge-slate{% endif %}">
+            {% if p.is_open %}{{ bi('Open for Voluntary Support', 'स्वैच्छिक समर्थन हेतु खुला') }}{% else %}Closed{% endif %}
+          </span>
+          <span class="badge badge-blue">{{ sig_counts.get(p.id, 0) }} {{ bi('Signatures', 'हस्ताक्षर') }}</span>
+        </div>
+        <h3 class="mt-1">{{ bi(p.title_en, p.title_hi) }}</h3>
+        <p>{{ bi(p.summary_en, p.summary_hi) }}</p>
+        <p class="text-sm text-muted"><strong>{{ bi('Target Authority:', 'लक्षित प्राधिकरण:') }}</strong> {{ p.target_authority }}</p>
+        <a href="/petitions/{{ p.slug }}" class="btn btn-primary btn-sm">{{ bi('Read & Sign Voluntarily →', 'पढ़ें और स्वैच्छिक हस्ताक्षर करें →') }}</a>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

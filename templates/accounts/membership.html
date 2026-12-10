@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+{% block title %}Join Membership &amp; Digital ID | {{ org_name }}{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="container">
+    <span class="badge badge-amber">DEMOCRATIC PARTICIPATION &amp; DIGITAL ID</span>
+    <h1 class="mt-1">{{ bi('Join Membership & Download Digital ID Card', 'सदस्यता लें और डिजिटल पहचान पत्र डाउनलोड करें') }}</h1>
+    <p>{{ org_name }} &middot; {{ org_tagline }}</p>
+  </div>
+</div>
+
+<section class="section section-ivory">
+  <div class="container container-md">
+    <div class="callout callout-warning">
+      <strong>{{ bi('Legal Clarity on Membership:', 'सदस्यता पर विधिक स्पष्टीकरण:') }}</strong>
+      {{ bi(
+        'Registering as a member of this public-interest platform supports awareness and transparency around UPPSC merit migration and reservation rules. It does NOT imply that the platform is an officially registered political party unless formal registration is completed.',
+        'इस जनहित मंच के सदस्य के रूप में पंजीकरण UPPSC मेरिट माइग्रेशन एवं आरक्षण नियमों की पारदर्शिता के समर्थन हेतु है। इसका अर्थ औपचारिक रूप से पंजीकृत राजनीतिक दल की सदस्यता नहीं है जब तक कि पंजीकरण पूर्ण न हो जाए।'
+      ) }}
+    </div>
+
+    {% if existing_membership %}
+    <div class="callout callout-success">
+      <h3>{{ bi('Your Active Membership Card', 'आपका सक्रिय सदस्यता कार्ड') }}</h3>
+      <p><strong>ID:</strong> <span class="font-mono">{{ existing_membership.member_code }}</span> &mdash; {{ existing_membership.full_name }}</p>
+      <a href="/membership/card/{{ existing_membership.member_code }}?sig={{ existing_membership.signature_hmac }}" class="btn btn-teal btn-sm">
+        {{ bi('View & Download Digital ID Card →', 'डिजिटल पहचान पत्र देखें व डाउनलोड करें →') }}
+      </a>
+    </div>
+    {% endif %}
+
+    {% if error == 'disclaimer_required' %}
+      <div class="callout callout-danger">{{ bi('You must accept the legal clarity notice to register.', 'पंजीकरण हेतु विधिक स्पष्टीकरण स्वीकार करना आवश्यक है।') }}</div>
+    {% elif error == 'email_exists' %}
+      <div class="callout callout-warning">{{ bi('A membership ID is already registered with this email address.', 'इस ईमेल से सदस्यता पहले से पंजीकृत है।') }}</div>
+    {% elif error == 'invalid_input' %}
+      <div class="callout callout-danger">{{ bi('Please enter valid registration details.', 'कृपया वैध विवरण दर्ज करें।') }}</div>
+    {% endif %}
+
+    <div class="card card-accent mt-2">
+      <h2>{{ bi('Membership Registration Form', 'सदस्यता पंजीकरण फॉर्म') }}</h2>
+      <form method="post" action="/membership/">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <div class="grid grid-2">
+          <div class="form-group">
+            <label for="full_name">{{ bi('Full Name', 'पूरा नाम') }}</label>
+            <input type="text" id="full_name" name="full_name" placeholder="Your full name" required>
+          </div>
+          <div class="form-group">
+            <label for="guardian_name">{{ bi('Father / Guardian Name (Optional)', 'पिता / अभिभावक का नाम') }}</label>
+            <input type="text" id="guardian_name" name="guardian_name" placeholder="Optional">
+          </div>
+        </div>
+        <div class="grid grid-2">
+          <div class="form-group">
+            <label for="email">{{ bi('Email Address', 'ईमेल') }}</label>
+            <input type="email" id="email" name="email" placeholder="you@example.com" required>
+          </div>
+          <div class="form-group">
+            <label for="phone">{{ bi('Mobile Number', 'मोबाइल नंबर') }}</label>
+            <input type="text" id="phone" name="phone" minlength="8" placeholder="10-digit mobile number" required>
+          </div>
+        </div>
+        <div class="grid grid-2">
+          <div class="form-group">
+            <label for="district">{{ bi('District (e.g. Prayagraj, Lucknow)', 'जिला') }}</label>
+            <input type="text" id="district" name="district" placeholder="District name" required>
+          </div>
+          <div class="form-group">
+            <label for="tehsil_or_block">{{ bi('Tehsil / Block (Optional)', 'तहसील / ब्लॉक') }}</label>
+            <input type="text" id="tehsil_or_block" name="tehsil_or_block" placeholder="Optional">
+          </div>
+        </div>
+        <div class="grid grid-2">
+          <div class="form-group">
+            <label for="category_interest">{{ bi('Category Interest', 'श्रेणी') }}</label>
+            <select id="category_interest" name="category_interest">
+              <option value="EWS">EWS</option>
+              <option value="OBC">OBC</option>
+              <option value="SC">SC</option>
+              <option value="ST">ST</option>
+              <option value="General">General</option>
+              <option value="Supporter">Supporter</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="membership_tier">{{ bi('Participation Role', 'सहभागिता भूमिका') }}</label>
+            <select id="membership_tier" name="membership_tier">
+              <option value="Member">Member</option>
+              <option value="Volunteer Researcher">Volunteer Researcher</option>
+              <option value="District Coordinator">District Coordinator</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="checkbox-label">
+            <input type="checkbox" name="legal_disclaimer_accepted" value="true" required class="checkbox-input">
+            <span>{{ bi('I acknowledge that this membership is for a public-interest reservation transparency platform and does not imply registered political party status unless officially completed.', 'मैं स्वीकार करता/करती हूं कि यह सदस्यता एक जनहित आरक्षण पारदर्शिता मंच के लिए है और इसका अर्थ पंजीकृत राजनीतिक दल की स्थिति नहीं है।') }}</span>
+          </label>
+        </div>
+        <button type="submit" class="btn btn-primary">{{ bi('Generate Digital Membership ID Card', 'डिजिटल सदस्यता पहचान पत्र बनाएं') }}</button>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}

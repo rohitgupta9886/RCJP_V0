@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}{{ case.exam_name }} | {{ org_name }}{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="container">
+    <span class="badge badge-amber">{{ case.advertisement_no }} &middot; {{ case.recruitment_year }}</span>
+    <h1 class="mt-1">{{ bi(case.exam_name, case.exam_name_hi) }}</h1>
+    <p>{{ bi('Verified Update Date:', 'सत्यापित अपडेट तिथि:') }} {{ case.verified_update_date.strftime('%d %b %Y') }}
+    </p>
+  </div>
+</div>
+
+<section class="section section-ivory">
+  <div class="container">
+    <div class="grid grid-2">
+      <div class="card card-accent">
+        <h3>{{ bi('Dispute & Migration Context', 'विवाद एवं माइग्रेशन संदर्भ') }}</h3>
+        <p>{{ bi(case.dispute_summary_en, case.dispute_summary_hi) }}</p>
+        <p><strong>{{ bi('Recruitment Stage:', 'भर्ती चरण:') }}</strong> {{ case.stage }}</p>
+      </div>
+      <div class="card card-amber">
+        <h3>{{ bi('Current Legal Status & Appeals', 'वर्तमान विधिक स्थिति एवं अपील') }}</h3>
+        <p>{{ bi(case.legal_status_en, case.legal_status_hi) }}</p>
+        <p><strong>{{ bi('Appeal Posture:', 'अपील स्थिति:') }}</strong> <span class="badge badge-amber">{{
+            case.appeal_status }}</span></p>
+      </div>
+    </div>
+
+    <div class="card card-purple mt-2">
+      <h3>{{ bi('Unresolved Legal Questions', 'अनिर्णित विधिक प्रश्न') }}</h3>
+      <p>{{ bi(case.unresolved_questions_en, case.unresolved_questions_hi) }}</p>
+      {% if case.cutoff_data %}
+      <p class="text-sm text-muted"><strong>{{ bi('Tracked Stages / Cutoff Metadata:', 'ट्रैक किए गए चरण / कटऑफ विवरण:')
+          }}</strong> {{ case.cutoff_data }}</p>
+      {% endif %}
+    </div>
+
+    <div class="mt-2">
+      <a href="/case-tracker/" class="btn btn-secondary">← {{ bi('Back to Case Tracker', 'केस ट्रैकर पर वापस जाएं')
+        }}</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

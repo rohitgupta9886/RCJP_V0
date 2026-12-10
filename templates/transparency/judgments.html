@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}Court Judgments Library | {{ org_name }}{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="container">
+    <span class="badge badge-emerald">JUDICIAL ARCHIVE &amp; PRECEDENTS</span>
+    <h1 class="mt-1">{{ bi('Court Judgments Library', 'न्यायालय निर्णय पुस्तकालय') }}</h1>
+    <p>{{ bi('Supreme Court of India & Allahabad High Court judgments relevant to open merit, MRC migration, and reservation law.', 'ओपन मेरिट, MRC माइग्रेशन और आरक्षण कानून से संबंधित सर्वोच्च न्यायालय एवं इलाहाबाद उच्च न्यायालय के निर्णय।') }}</p>
+  </div>
+</div>
+
+<section class="section section-lavender">
+  <div class="container">
+    <form method="get" action="/judgments/" class="card card-purple mb-2">
+      <div class="grid grid-3">
+        <div class="form-group form-group-flush">
+          <label for="court">{{ bi('Court', 'न्यायालय') }}</label>
+          <select id="court" name="court">
+            <option value="">{{ bi('All Courts', 'सभी न्यायालय') }}</option>
+            <option value="Supreme Court" {% if court == 'Supreme Court' %}selected{% endif %}>Supreme Court</option>
+            <option value="Allahabad High Court" {% if court == 'Allahabad High Court' %}selected{% endif %}>Allahabad High Court</option>
+          </select>
+        </div>
+        <div class="form-group form-group-flush">
+          <label for="q">{{ bi('Keyword / Case No.', 'खोज शब्द / केस संख्या') }}</label>
+          <input type="text" id="q" name="q" value="{{ q }}" placeholder="Indra Sawhney, Saurav Yadav...">
+        </div>
+        <div class="form-group form-group-flush form-actions-end">
+          <button type="submit" class="btn btn-purple">{{ bi('Search Judgments', 'खोजें') }}</button>
+          <a href="/ai-assistant/" class="btn btn-teal btn-sm" style="margin-left:8px;">{{ bi('Ask AI About Judgments →', 'AI से पूछें →') }}</a>
+        </div>
+      </div>
+    </form>
+
+    <div class="grid grid-2">
+      {% for j in judgments %}
+      <article class="card card-interactive {% if j.is_disputed_or_pending_appeal %}card-amber{% else %}card-emerald{% endif %}">
+        <div class="flex-between">
+          <span class="badge badge-blue">{{ j.court }}</span>
+          <span class="badge {% if j.is_disputed_or_pending_appeal %}badge-amber{% else %}badge-emerald{% endif %}">
+            {{ bi(j.status_note_en, j.status_note_hi) }}
+          </span>
+        </div>
+        <h3 class="mt-1">{{ bi(j.title_en, j.title_hi) }}</h3>
+        <p class="text-sm text-muted">{{ j.case_number }} &middot; {{ j.judgment_date.strftime('%d %b %Y') }}</p>
+        <p>{{ bi(j.summary_en, j.summary_hi) }}</p>
+        <p class="text-sm"><strong>{{ bi('Key Principle:', 'मुख्य सिद्धांत:') }}</strong> {{ bi(j.key_principle_en, j.key_principle_hi) }}</p>
+        {% if j.official_url %}
+        <a href="{{ safe_http_url(j.official_url) }}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Official Court Portal ↗</a>
+        {% endif %}
+      </article>
+      {% else %}
+      <p class="text-muted">No judgments found.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

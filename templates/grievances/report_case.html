@@ -1,0 +1,158 @@
+{% extends "base.html" %}
+{% block title %}Report Your Case | {{ org_name }}{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="container">
+    <span class="badge badge-emerald">CANDIDATE GRIEVANCE PORTAL</span>
+    <h1 class="mt-1">{{ bi('Report Your UPPSC Recruitment Case', 'अपना UPPSC भर्ती मामला दर्ज करें') }}</h1>
+    <p>{{ bi('Submit specific UPPSC recruitment concerns and supporting documents for legal research review.', 'विधिक
+      अनुसंधान समीक्षा हेतु अपने UPPSC भर्ती मामले एवं सहायक दस्तावेज़ दर्ज करें।') }}</p>
+  </div>
+</div>
+
+<section class="section section-soft-blue">
+  <div class="container">
+    {% if submitted_code %}
+    <div class="callout callout-success">
+      <h3>{{ bi('Grievance Submitted Successfully', 'शिकायत सफलतापूर्वक दर्ज हो गई') }}</h3>
+      <p>
+        <strong>{{ bi('Tracking Code:', 'ट्रैकिंग कोड:') }}</strong> <span class="font-mono">{{ submitted_code
+          }}</span><br>
+        <strong>{{ bi('Private Access Token (save securely):', 'निजी एक्सेस टोकन (सुरक्षित रखें):') }}</strong> <span
+          class="font-mono">{{ submitted_token }}</span>
+      </p>
+      <a href="/report-case/track?code={{ submitted_code }}&token={{ submitted_token }}" class="btn btn-teal btn-sm">
+        {{ bi('View Case Status Now →', 'अभी स्थिति देखें →') }}
+      </a>
+    </div>
+    {% endif %}
+
+    {% if error == 'invalid_fields' %}
+    <div class="callout callout-danger">{{ bi('Please complete all required fields (description must be at least 20
+      characters).', 'कृपया सभी आवश्यक फ़ील्ड सही ढंग से भरें (विवरण कम से कम 20 अक्षरों का हो)।') }}</div>
+    {% elif error == 'invalid_file' %}
+    <div class="callout callout-danger">{{ bi('Invalid file upload. Only genuine PDF, PNG, JPG, or JPEG files up to 5 MB
+      are allowed.', 'अमान्य फ़ाइल। केवल 5 MB तक की वैध PDF, PNG, JPG या JPEG फ़ाइल स्वीकार्य है।') }}</div>
+    {% endif %}
+
+    <div class="grid grid-2">
+      <div class="card card-accent">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <h2>{{ bi('Submit Recruitment Grievance', 'भर्ती शिकायत / मामला दर्ज करें') }}</h2>
+          <a href="/ai-assistant/" class="btn btn-teal btn-sm">{{ bi('Draft with AI Assistant →', 'AI से मसौदा बनाएं →') }}</a>
+        </div>
+        <form method="post" action="/report-case/" enctype="multipart/form-data">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+          <div class="grid grid-2">
+            <div class="form-group">
+              <label for="reporter_name">{{ bi('Full Name', 'पूरा नाम') }}</label>
+              <input type="text" id="reporter_name" name="reporter_name" placeholder="Your full name" required>
+            </div>
+            <div class="form-group">
+              <label for="reporter_email">{{ bi('Email Address', 'ईमेल') }}</label>
+              <input type="email" id="reporter_email" name="reporter_email" placeholder="you@example.com" required>
+            </div>
+          </div>
+
+          <div class="grid grid-2">
+            <div class="form-group">
+              <label for="reporter_phone">{{ bi('Phone (Optional)', 'फ़ोन (वैकल्पिक)') }}</label>
+              <input type="text" id="reporter_phone" name="reporter_phone" placeholder="+91-XXXXXXXXXX">
+            </div>
+            <div class="form-group">
+              <label for="district">{{ bi('District', 'जिला') }}</label>
+              <input type="text" id="district" name="district" placeholder="e.g. Prayagraj, Lucknow" required>
+            </div>
+          </div>
+
+          <div class="grid grid-2">
+            <div class="form-group">
+              <label for="exam_name">{{ bi('UPPSC Examination Name', 'UPPSC परीक्षा का नाम') }}</label>
+              <input type="text" id="exam_name" name="exam_name" placeholder="e.g. UPPSC PCS 2024" required>
+            </div>
+            <div class="form-group">
+              <label for="advertisement_no">{{ bi('Advertisement No.', 'विज्ञापन संख्या') }}</label>
+              <input type="text" id="advertisement_no" name="advertisement_no" placeholder="e.g. A-1/E-1/2024">
+            </div>
+          </div>
+
+          <div class="grid grid-3">
+            <div class="form-group">
+              <label for="recruitment_stage">{{ bi('Recruitment Stage', 'भर्ती चरण') }}</label>
+              <select id="recruitment_stage" name="recruitment_stage" required>
+                <option value="Preliminary">Preliminary</option>
+                <option value="Mains">Mains</option>
+                <option value="Interview">Interview</option>
+                <option value="Document Verification">Document Verification</option>
+                <option value="Final Selection">Final Selection</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="category">{{ bi('Category', 'श्रेणी') }}</label>
+              <select id="category" name="category" required>
+                <option value="OBC">OBC</option>
+                <option value="SC">SC</option>
+                <option value="ST">ST</option>
+                <option value="EWS">EWS</option>
+                <option value="Horizontal">Horizontal</option>
+                <option value="General">General</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="roll_number_masked">{{ bi('Masked Roll No. (Optional)', 'आंशिक रोल नंबर') }}</label>
+              <input type="text" id="roll_number_masked" name="roll_number_masked" placeholder="e.g. XXXX4521">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="description">{{ bi('Detailed Description of Issue', 'मामले का विस्तृत विवरण') }}</label>
+            <textarea id="description" name="description" rows="4" minlength="20"
+              placeholder="Describe the stage, marks/cutoff context, and concern..." required></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="supporting_doc">{{ bi('Supporting Document (PDF/PNG/JPG, max 5 MB)', 'सहायक दस्तावेज़
+              (PDF/PNG/JPG, अधिकतम 5 MB)') }}</label>
+            <input type="file" id="supporting_doc" name="supporting_doc" accept=".pdf,.png,.jpg,.jpeg">
+          </div>
+
+          <button type="submit" class="btn btn-primary">{{ bi('Submit Case Report', 'मामला दर्ज करें') }}</button>
+        </form>
+      </div>
+
+      <div>
+        <div class="card card-amber mb-2">
+          <h2>{{ bi('Track an Existing Case', 'दर्ज मामले की स्थिति देखें') }}</h2>
+          <form method="get" action="/report-case/track">
+            <div class="form-group">
+              <label for="code">{{ bi('Tracking Code', 'ट्रैकिंग कोड') }}</label>
+              <input type="text" id="code" name="code" placeholder="GRV-2026-XXXXXX" required>
+            </div>
+            <div class="form-group">
+              <label for="token">{{ bi('Private Access Token', 'निजी एक्सेस टोकन') }}</label>
+              <input type="text" id="token" name="token" placeholder="Enter your access token" required>
+            </div>
+            <button type="submit" class="btn btn-blue">{{ bi('Check Status', 'स्थिति जांचें') }}</button>
+          </form>
+        </div>
+
+        <div class="card card-emerald">
+          <h3>{{ bi('Verified Anonymized Grievances', 'सत्यापित अनाम शिकायत सारांश') }}</h3>
+          {% for ex in public_examples %}
+          <div class="list-divider">
+            <span class="badge badge-emerald">{{ ex.exam_name }}</span>
+            <span class="badge badge-slate">{{ ex.recruitment_stage }} &middot; {{ ex.category }}</span>
+            <p class="text-sm mt-1">{{ ex.description[:180] }}{% if ex.description|length > 180 %}...{% endif %}</p>
+          </div>
+          {% else %}
+          <p class="text-sm text-muted">{{ bi('Verified anonymized case summaries appear here after legal review.',
+            'विधिक समीक्षा के बाद सत्यापित अनाम मामले यहां प्रदर्शित होंगे।') }}</p>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

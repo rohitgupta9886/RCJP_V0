@@ -1,0 +1,393 @@
+{% extends "base.html" %}
+{% block title %}{{ org_name }} | {{ org_tagline }} — UPPSC Merit Migration &amp; Reservation Transparency{% endblock %}
+
+{% block content %}
+<section class="hero-civic">
+  <img
+    src="/static/img/hero-unity.jpg?v=20261209"
+    alt="Aspiring Indian youth representing EWS, OBC, SC, and ST communities"
+    class="hero-bg-art"
+  >
+  <div class="hero-civic-overlay" aria-hidden="true"></div>
+  <div class="container">
+    <div class="hero-civic-inner">
+      <div class="hero-mission-kicker">
+        <span>{{ bi('Our Mission', 'हमारा उद्देश्य') }}</span>
+        <span class="hero-mission-line" aria-hidden="true"></span>
+      </div>
+
+      <h1>
+        {{ bi('Social Justice for All', 'सभी के लिए सामाजिक न्याय') }}<br>
+        <span class="hero-headline-accent">{{ bi('Equal Opportunities', 'समान अवसर') }}</span>
+        {{ bi('for Every Citizen', 'प्रत्येक नागरिक के लिए') }}
+      </h1>
+
+      <p class="hero-civic-desc">
+        {{ bi(
+          'Empowering EWS, OBC, SC and ST communities for fair merit, transparent UPPSC recruitment, and constitutional equality.',
+          'निष्पक्ष मेरिट, पारदर्शी UPPSC भर्ती और संवैधानिक समानता के लिए EWS, OBC, SC और ST समुदायों को सशक्त बनाना।'
+        ) }}
+      </p>
+
+      <div class="btn-group">
+        <a href="/understand-migration/" class="hero-pill-btn hero-pill-saffron">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          {{ bi('Know More', 'और जानें') }} &rarr;
+        </a>
+        <a href="/demands/" class="hero-pill-btn hero-pill-white">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          {{ bi('Our Demands', 'हमारी मांगें') }}
+        </a>
+      </div>
+
+      <img
+        src="/static/img/hero-unity.jpg?v=20261209"
+        alt="Aspiring Indian youth representing EWS, OBC, SC, and ST communities"
+        class="hero-mobile-art mt-2"
+      >
+    </div>
+  </div>
+
+  <!-- Curved Deep Royal Navy Bottom Wave Banner -->
+  <div class="hero-wave-wrap">
+    <svg class="hero-wave-svg" viewBox="0 0 1440 64" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,44 C320,4 960,12 1440,52 L1440,64 L0,64 Z" fill="#142B4A"/>
+      <path d="M0,44 C320,4 960,12 1440,52" fill="none" stroke="#F4A340" stroke-width="3"/>
+    </svg>
+    <div class="hero-pillars-bar">
+      <div class="container">
+        <div class="hero-pillars-grid">
+          <div class="hero-pillar-item">
+            <span class="hero-pillar-icon" aria-hidden="true">
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18"/><path d="M5 7h14"/><path d="M5 7l-2.5 6h5L5 7z"/><path d="M19 7l-2.5 6h5L19 7z"/><path d="M8 21h8"/></svg>
+            </span>
+            <span class="hero-pillar-text">{{ bi('Equality for All', 'सभी के लिए समानता') }}</span>
+          </div>
+          <div class="hero-pillar-item">
+            <span class="hero-pillar-icon" aria-hidden="true">
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </span>
+            <span class="hero-pillar-text">{{ bi('Inclusive Growth', 'समावेशी विकास') }}</span>
+          </div>
+          <div class="hero-pillar-item">
+            <span class="hero-pillar-icon" aria-hidden="true">
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+            </span>
+            <span class="hero-pillar-text">{{ bi('Transparent Process', 'पारदर्शी प्रक्रिया') }}</span>
+          </div>
+          <div class="hero-pillar-item">
+            <span class="hero-pillar-icon" aria-hidden="true">
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+            </span>
+            <span class="hero-pillar-text">{{ bi('Stronger Democracy', 'मजबूत लोकतंत्र') }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Section 4.4: Live Transparency Dashboard -->
+<section class="section section-soft-blue reveal">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <span class="section-kicker kicker-teal">{{ bi('Real-Time Accountability', 'वास्तविक समय जवाबदेही') }}</span>
+        <h2 class="section-title">{{ bi('Live Transparency Dashboard', 'लाइव पारदर्शिता डैशबोर्ड') }}</h2>
+        <p class="section-sub">
+          {{ bi('Actual verified counts queried directly from the database — zero fabricated numbers.', 'डेटाबेस से सीधे सत्यापित वास्तविक आंकड़े — कोई काल्पनिक संख्या नहीं।') }}
+        </p>
+      </div>
+      <span class="badge badge-emerald">
+        {{ bi('Latest Verified Update:', 'नवीनतम सत्यापित अपडेट:') }} {{ latest_verified_date.strftime('%d %b %Y') }}
+      </span>
+    </div>
+
+    <div class="grid grid-3">
+      <div class="stat-card stat-indigo">
+        <div class="stat-top">
+          <div class="stat-value">{{ stats.recruitment_cases_tracked }}</div>
+          <div class="icon-box icon-indigo" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          </div>
+        </div>
+        <div class="stat-label">{{ bi('Recruitment Cases Tracked', 'ट्रैक किए गए भर्ती मामले') }}</div>
+        <div class="stat-bar"><div class="stat-bar-fill fill-indigo" style="width:72%;"></div></div>
+      </div>
+
+      <div class="stat-card stat-purple">
+        <div class="stat-top">
+          <div class="stat-value">{{ stats.documents_published }}</div>
+          <div class="icon-box icon-purple" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          </div>
+        </div>
+        <div class="stat-label">{{ bi('Documents Published (Judgments, GOs & Memorandums)', 'प्रकाशित दस्तावेज़ (निर्णय, शासनादेश व ज्ञापन)') }}</div>
+        <div class="stat-bar"><div class="stat-bar-fill fill-purple" style="width:88%;"></div></div>
+      </div>
+
+      <div class="stat-card stat-coral">
+        <div class="stat-top">
+          <div class="stat-value">{{ stats.verified_grievances }}</div>
+          <div class="icon-box icon-coral" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+        </div>
+        <div class="stat-label">{{ bi('Verified Candidate Grievances', 'सत्यापित अभ्यर्थी शिकायतें') }}</div>
+        <div class="stat-bar"><div class="stat-bar-fill fill-saffron" style="width:45%;"></div></div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-top">
+          <div class="stat-value">{{ stats.published_demands }}</div>
+          <div class="icon-box icon-gold" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15 8.5 22 9.3 17 14 18.2 21 12 17.8 5.8 21 7 14 2 9.3 9 8.5 12 2"/></svg>
+          </div>
+        </div>
+        <div class="stat-label">{{ bi('Published Demands', 'प्रकाशित मांगें') }}</div>
+        <div class="stat-bar"><div class="stat-bar-fill fill-gold" style="width:65%;"></div></div>
+      </div>
+
+      <div class="stat-card stat-navy">
+        <div class="stat-top">
+          <div class="stat-value">{{ stats.representations_submitted }}</div>
+          <div class="icon-box icon-indigo" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+          </div>
+        </div>
+        <div class="stat-label">{{ bi('Representations Submitted', 'प्रस्तुत ज्ञापन / अभ्यावेदन') }}</div>
+        <div class="stat-bar"><div class="stat-bar-fill fill-navy" style="width:55%;"></div></div>
+      </div>
+
+      <div class="stat-card stat-teal">
+        <div class="stat-top">
+          <div class="stat-value">{{ stats.government_responses_received }}</div>
+          <div class="icon-box icon-teal" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+        </div>
+        <div class="stat-label">{{ bi('Government Responses Received', 'प्राप्त सरकारी प्रतिक्रियाएं') }}</div>
+        <div class="stat-bar"><div class="stat-bar-fill fill-teal" style="width:60%;"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Core Demands Charter Section -->
+<section class="section section-lavender reveal">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <span class="section-kicker">Reserved Category Janta Party &middot; EWS &bull; OBC &bull; SC &bull; ST</span>
+        <h2 class="section-title">OUR DEMANDS</h2>
+      </div>
+      <a href="/demands/" class="btn btn-primary btn-sm">{{ bi('View Full Demands & Responses →', 'सभी मांगें व प्रतिक्रियाएं देखें →') }}</a>
+    </div>
+    {% include "components/_six_demands.html" %}
+  </div>
+</section>
+
+<!-- Section 4.2: Current Issue Overview -->
+<section class="section section-ivory reveal">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <span class="section-kicker">{{ bi('Constitutional & Statutory Context', 'संवैधानिक एवं वैधानिक संदर्भ') }}</span>
+        <h2 class="section-title">{{ bi('The UPPSC Reservation & Merit Migration Issue', 'UPPSC आरक्षण एवं मेरिट माइग्रेशन का मुद्दा') }}</h2>
+        <p class="section-sub">
+          {{ bi('Factual, legally responsible synthesis of UP Act No. 4 of 1994, administrative circulars, and ongoing judicial review.', 'यूपी अधिनियम 1994, प्रशासनिक परिपत्रों एवं विचाराधीन न्यायिक समीक्षा का संतुलित व तथ्यात्मक विश्लेषण।') }}
+        </p>
+      </div>
+      <span class="badge badge-amber">{{ bi('Verified Update:', 'सत्यापित तिथि:') }} {{ latest_verified_date.strftime('%d %b %Y') }}</span>
+    </div>
+
+    <div class="grid grid-2">
+      <div class="card card-accent">
+        <span class="badge badge-blue">01 &middot; Administrative Circular</span>
+        <h3 class="mt-1">{{ bi('What is the 9 January 2020 UPPSC Office Memorandum?', '9 जनवरी 2020 का UPPSC कार्यालय ज्ञापन क्या है?') }}</h3>
+        <p>
+          {{ bi(
+            'An administrative Office Memorandum issued by UPPSC addressing how reserved-category candidates are considered against unreserved/open slots across multi-stage recruitment (Preliminary, Mains, and Final Selection).',
+            'UPPSC द्वारा जारी एक प्रशासनिक ज्ञापन जो बहु-स्तरीय भर्ती (प्रारंभिक, मुख्य एवं अंतिम चयन) में आरक्षित वर्ग के अभ्यर्थियों के अनारक्षित सीटों पर विचार की प्रक्रिया से संबंधित है।'
+          ) }}
+        </p>
+      </div>
+
+      <div class="card card-amber">
+        <span class="badge badge-crimson">02 &middot; Core Dispute</span>
+        <h3 class="mt-1">{{ bi('What was the dispute concerning the stage of migration?', 'माइग्रेशन के चरण को लेकर विवाद क्या था?') }}</h3>
+        <p>
+          {{ bi(
+            'Whether Meritorious Reserved Category (MRC) candidates scoring above the open cutoff without disqualifying relaxations should migrate to the open pool at screening stages (Prelims/Mains) or only at the final selection stage.',
+            'क्या बिना अयोग्य करने वाली छूट के ओपन कटऑफ से अधिक अंक पाने वाले MRC अभ्यर्थियों का माइग्रेशन प्रारंभिक/मुख्य छंटनी चरण में होना चाहिए अथवा केवल अंतिम चयन पर।'
+          ) }}
+        </p>
+      </div>
+
+      <div class="card card-emerald">
+        <span class="badge badge-emerald">03 &middot; Constitutional Pool</span>
+        <h3 class="mt-1">{{ bi('What is meant by the Open / Unreserved Category?', 'ओपन / अनारक्षित श्रेणी का क्या अर्थ है?') }}</h3>
+        <p>
+          {{ bi(
+            'Under constitutional precedent, the open/unreserved category is an open merit pool accessible to all candidates regardless of social category — not an exclusive quota for the unreserved social class.',
+            'संवैधानिक नज़ीरों के अनुसार ओपन/अनारक्षित श्रेणी सभी वर्गों के लिए खुला मेरिट पूल है, न कि केवल सामान्य वर्ग के लिए आरक्षित कोटा।'
+          ) }}
+        </p>
+      </div>
+
+      <div class="card card-purple">
+        <span class="badge badge-purple">04 &middot; MRC Concept</span>
+        <h3 class="mt-1">{{ bi('What are Meritorious Reserved Category (MRC) candidates?', 'मेधावी आरक्षित वर्ग (MRC) अभ्यर्थी कौन हैं?') }}</h3>
+        <p>
+          {{ bi(
+            'Eligible reserved-category (EWS, OBC, SC, ST) candidates who secure marks equal to or higher than the open merit cutoff and satisfy applicable statutory conditions for open consideration.',
+            'आरक्षित वर्ग (EWS, OBC, SC, ST) के वे योग्य अभ्यर्थी जो ओपन मेरिट कटऑफ के बराबर या उससे अधिक अंक प्राप्त करते हैं और ओपन विचार की विधिक शर्तें पूरी करते हैं।'
+          ) }}
+        </p>
+      </div>
+
+      <div class="card card-coral">
+        <span class="badge badge-amber">05 &middot; Judicial Posture</span>
+        <h3 class="mt-1">{{ bi('Allahabad High Court Single Judge & Appeal Status', 'इलाहाबाद उच्च न्यायालय एकल पीठ व अपील की स्थिति') }}</h3>
+        <p>
+          {{ bi(
+            'Single Judge rulings examined the 9 Jan 2020 OM and Section 3(6) of the UP 1994 Reservation Act. Special Appeals and appellate proceedings remain active; disputed interpretations are NOT presented here as closed final law.',
+            'एकल पीठ के निर्णयों में 9 जनवरी 2020 के ज्ञापन एवं यूपी आरक्षण अधिनियम 1994 की धारा 3(6) की समीक्षा की गई। विशेष अपीलें विचाराधीन हैं; विवादित व्याख्याओं को अंतिम निर्णय के रूप में नहीं दर्शाया गया है।'
+          ) }}
+        </p>
+      </div>
+
+      <div class="card card-amber">
+        <span class="badge badge-crimson">06 &middot; Unresolved Questions</span>
+        <h3 class="mt-1">{{ bi('What questions remain legally unresolved?', 'कौन-से विधिक प्रश्न अभी अनसुलझे हैं?') }}</h3>
+        <p>
+          {{ bi(
+            'Exact stage-wise migration mechanics at Preliminary/Mains shortlisting, interplay of specific fee/age/marks concessions, and standardized public disclosure of category allocation tables remain subject to judicial & policy clarity.',
+            'प्रारंभिक/मुख्य छंटनी में चरण-वार माइग्रेशन की सटीक प्रणाली, विभिन्न छूटों का प्रभाव तथा श्रेणी आवंटन तालिकाओं का मानकीकृत प्रकाशन अभी न्यायिक व नीतिगत स्पष्टता के अधीन हैं।'
+          ) }}
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Section 4.3: 9 Feature Cards -->
+<section class="section section-soft-blue reveal">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <span class="section-kicker kicker-indigo">{{ bi('Civic-Tech Platform Suite', 'नागरिक-तकनीक मंच') }}</span>
+        <h2 class="section-title">{{ bi('Explore Platform Modules', 'प्लेटफ़ॉर्म के मुख्य अनुभाग') }}</h2>
+        <p class="section-sub">{{ bi('Direct access to interactive legal explainers, judicial archives, case tracking, and citizen representation.', 'इंटरैक्टिव विधिक व्याख्या, न्यायिक अभिलेखागार, केस ट्रैकर और जन-अभ्यावेदन तक सीधी पहुंच।') }}</p>
+      </div>
+    </div>
+
+    <div class="grid grid-3">
+      <div class="card card-purple card-interactive">
+        <div class="icon-box icon-purple" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        </div>
+        <h3>{{ bi('Understand Reservation Migration', 'आरक्षण माइग्रेशन को समझें') }}</h3>
+        <p>{{ bi('Interactive bilingual simulator, stage-wise guide, and vertical/horizontal breakdown.', 'द्विभाषी इंटरैक्टिव सिमुलेटर, चरण-वार गाइड और ऊर्ध्वाधर/क्षैतिज विश्लेषण।') }}</p>
+        <a href="/understand-migration/" class="btn btn-purple btn-sm">{{ bi('Open Guide', 'मार्गदर्शिका खोलें') }}</a>
+      </div>
+
+      <div class="card card-emerald card-interactive">
+        <div class="icon-box icon-teal" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        </div>
+        <h3>{{ bi('Latest Court Developments', 'नवीनतम न्यायालय अपडेट') }}</h3>
+        <p>{{ bi('Verified announcements, hearing updates, and public briefings.', 'सत्यापित घोषणाएं, सुनवाई अपडेट और सार्वजनिक ब्रीफिंग।') }}</p>
+        <a href="/updates/" class="btn btn-teal btn-sm">{{ bi('View Updates', 'अपडेट देखें') }}</a>
+      </div>
+
+      <div class="card card-accent card-interactive">
+        <div class="icon-box icon-indigo" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </div>
+        <h3>{{ bi('UPPSC Recruitment Tracker', 'UPPSC भर्ती केस ट्रैकर') }}</h3>
+        <p>{{ bi('Track PCS, RO/ARO cutoffs, legal status, and unresolved issues.', 'PCS, RO/ARO कटऑफ, विधिक स्थिति और लंबित प्रश्न ट्रैक करें।') }}</p>
+        <a href="/case-tracker/" class="btn btn-blue btn-sm">{{ bi('Track Cases', 'मामले देखें') }}</a>
+      </div>
+
+      <div class="card card-emerald card-interactive">
+        <div class="icon-box icon-teal" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+        </div>
+        <h3>{{ bi('Supreme Court Judgments', 'सर्वोच्च न्यायालय निर्णय') }}</h3>
+        <p>{{ bi('Indra Sawhney, Saurav Yadav, Jitendra Kumar Singh & constitutional ratio.', 'इंद्रा साहनी, सौरव यादव, जितेंद्र कुमार सिंह आदि प्रमुख निर्णय।') }}</p>
+        <a href="/judgments/?court=Supreme+Court" class="btn btn-teal btn-sm">{{ bi('Browse SC Judgments', 'निर्णय पढ़ें') }}</a>
+      </div>
+
+      <div class="card card-purple card-interactive">
+        <div class="icon-box icon-purple" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/></svg>
+        </div>
+        <h3>{{ bi('Allahabad High Court Judgments', 'इलाहाबाद उच्च न्यायालय निर्णय') }}</h3>
+        <p>{{ bi('Single Judge orders, Special Appeals, and UPPSC writ summaries.', 'एकल पीठ आदेश, विशेष अपील एवं UPPSC रिट सारांश।') }}</p>
+        <a href="/judgments/?court=Allahabad+High+Court" class="btn btn-purple btn-sm">{{ bi('Browse HC Judgments', 'HC निर्णय पढ़ें') }}</a>
+      </div>
+
+      <div class="card card-accent card-interactive">
+        <div class="icon-box icon-indigo" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        </div>
+        <h3>{{ bi('Government Orders', 'शासनादेश एवं कार्यालय ज्ञापन') }}</h3>
+        <p>{{ bi('9 Jan 2020 Office Memorandum, UP Act 4 of 1994, and circulars.', '9 जनवरी 2020 ज्ञापन, यूपी अधिनियम 1994 और परिपत्र।') }}</p>
+        <a href="/government-orders/" class="btn btn-blue btn-sm">{{ bi('View GOs', 'शासनादेश देखें') }}</a>
+      </div>
+
+      <div class="card card-amber card-interactive">
+        <div class="icon-box icon-coral" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        </div>
+        <h3>{{ bi('Report a Recruitment Issue', 'भर्ती समस्या दर्ज करें') }}</h3>
+        <p>{{ bi('Submit documented UPPSC reservation/cutoff grievances with tracking ID.', 'दस्तावेज़ सहित शिकायत दर्ज करें और ट्रैकिंग आईडी प्राप्त करें।') }}</p>
+        <a href="/report-case/" class="btn btn-coral btn-sm">{{ bi('Report Case', 'मामला दर्ज करें') }}</a>
+      </div>
+
+      <div class="card card-coral card-interactive">
+        <div class="icon-box icon-gold" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg>
+        </div>
+        <h3>{{ bi('Support Published Demands', 'प्रकाशित मांगों का समर्थन करें') }}</h3>
+        <p>{{ bi('Review policy demands, voluntary petitions, and government responses.', 'नीतिगत मांगें, स्वैच्छिक याचिकाएं और सरकारी उत्तर देखें।') }}</p>
+        <a href="/demands/" class="btn btn-primary btn-sm">{{ bi('Read Demands', 'मांगें पढ़ें') }}</a>
+      </div>
+
+      <div class="card card-coral card-interactive">
+        <div class="icon-box icon-gold" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        </div>
+        <h3>{{ bi('Download Public Memorandum', 'सार्वजनिक ज्ञापन डाउनलोड करें') }}</h3>
+        <p>{{ bi('Access submitted formal representations and response logs.', 'प्रस्तुत औपचारिक ज्ञापन और सरकारी प्रतिक्रिया अभिलेख देखें।') }}</p>
+        <a href="/demands/#memorandums" class="btn btn-secondary btn-sm">{{ bi('View Memorandums', 'ज्ञापन देखें') }}</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% if latest_announcements %}
+<section class="section section-ivory reveal">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <span class="section-kicker kicker-teal">{{ bi('Official Bulletins', 'आधिकारिक बुलेटिन') }}</span>
+        <h2 class="section-title">{{ bi('Verified Announcements', 'सत्यापित घोषणाएं') }}</h2>
+      </div>
+      <a href="/updates/" class="btn btn-secondary btn-sm">{{ bi('View all updates →', 'सभी अपडेट देखें →') }}</a>
+    </div>
+    <div class="grid grid-3">
+      {% for item in latest_announcements %}
+      <article class="card card-emerald">
+        <span class="badge badge-emerald">{{ item.category }}</span>
+        <h3 class="mt-1">{{ bi(item.title_en, item.title_hi) }}</h3>
+        <p>{{ bi(item.body_en, item.body_hi) }}</p>
+        <span class="text-sm text-muted">{{ item.published_at.strftime('%d %b %Y') }}</span>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

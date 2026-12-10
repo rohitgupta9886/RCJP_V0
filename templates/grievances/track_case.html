@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Track Grievance Status | {{ org_name }}{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="container">
+    <span class="badge badge-blue">PRIVATE CASE TRACKING</span>
+    <h1 class="mt-1">{{ bi('Track Grievance Case Status', 'शिकायत स्थिति ट्रैकर') }}</h1>
+  </div>
+</div>
+
+<section class="section section-ivory">
+  <div class="container container-md">
+    {% if auth_error %}
+      <div class="callout callout-danger">{{ auth_error }}</div>
+    {% endif %}
+
+    {% if grievance %}
+    <div class="card card-accent">
+      <div class="flex-between">
+        <span class="badge badge-blue font-mono">{{ grievance.tracking_code }}</span>
+        <span class="badge badge-amber">{{ grievance.status | upper }}</span>
+      </div>
+      <h2 class="mt-1">{{ grievance.exam_name }} ({{ grievance.advertisement_no or 'N/A' }})</h2>
+      <p><strong>Stage:</strong> {{ grievance.recruitment_stage }} | <strong>Category:</strong> {{ grievance.category }} | <strong>District:</strong> {{ grievance.district }}</p>
+      <p>{{ grievance.description }}</p>
+      {% if grievance.reviewer_notes %}
+      <div class="callout callout-purple">
+        <strong>Legal Reviewer Note:</strong> {{ grievance.reviewer_notes }}
+      </div>
+      {% endif %}
+      {% if grievance.supporting_doc_path %}
+      <p>
+        <a href="/report-case/{{ grievance.tracking_code }}/document?token={{ token }}" class="btn btn-teal btn-sm">
+          Download Uploaded Document ({{ grievance.supporting_doc_original_name }})
+        </a>
+      </p>
+      {% endif %}
+    </div>
+    {% endif %}
+
+    <div class="mt-2">
+      <a href="/report-case/" class="btn btn-secondary">← {{ bi('Back to Report Case', 'वापस जाएं') }}</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

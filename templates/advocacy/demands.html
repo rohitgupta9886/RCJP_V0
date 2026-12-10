@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% block title %}Our Demands &amp; Government Responses | {{ org_name }}{% endblock %}
+
+{% block content %}
+<section class="section section-lavender">
+  <div class="container">
+    <h1 class="section-title">OUR DEMANDS</h1>
+    <h3 class="section-demands-sub">Reserved Category Janta Party</h3>
+    <div class="hero-category-pills">
+      <span class="badge badge-amber">EWS</span>
+      <span class="badge badge-emerald">OBC</span>
+      <span class="badge badge-purple">SC</span>
+      <span class="badge badge-crimson">ST</span>
+    </div>
+
+    {% include "components/_six_demands.html" %}
+  </div>
+</section>
+
+<section class="section section-ivory">
+  <div class="container">
+    <span class="section-kicker">{{ bi('Charter of Demands', 'मांग पत्र') }}</span>
+    <h2 class="section-title">{{ bi('Published Policy Demands', 'प्रकाशित नीतिगत मांगें') }}</h2>
+    <div class="grid grid-2 mt-2">
+      {% for d in demands %}
+      <article class="card card-amber card-interactive">
+        <div class="flex-between">
+          <span class="badge badge-amber">Demand #{{ d.demand_number }} &middot; {{ d.priority }}</span>
+          <span class="badge badge-blue">{{ d.status }}</span>
+        </div>
+        <h3 class="mt-1">{{ bi(d.title_en, d.title_hi) }}</h3>
+        <p>{{ bi(d.summary_en, d.summary_hi) }}</p>
+        <p class="text-sm text-muted"><strong>{{ bi('Legal Basis:', 'विधिक आधार:') }}</strong> {{ bi(d.legal_basis_en, d.legal_basis_hi) }}</p>
+        <form method="post" action="/demands/{{ d.id }}/support" class="mt-2">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+          <button type="submit" class="btn btn-primary btn-sm">
+            {{ bi('Support This Demand', 'इस मांग का समर्थन करें') }} ({{ d.support_count }})
+          </button>
+        </form>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section-soft-blue" id="memorandums">
+  <div class="container">
+    <span class="section-kicker kicker-indigo">{{ bi('Formal Representations', 'औपचारिक अभ्यावेदन') }}</span>
+    <h2 class="section-title">{{ bi('Submitted Public Memorandums', 'प्रस्तुत सार्वजनिक ज्ञापन') }}</h2>
+    <div class="grid grid-2 mt-2">
+      {% for m in memorandums %}
+      <div class="card card-accent">
+        <span class="badge badge-slate">{{ m.reference_number or 'Public Memorandum' }}</span>
+        <h3 class="mt-1">{{ bi(m.title_en, m.title_hi) }}</h3>
+        <p class="text-sm"><strong>{{ bi('Submitted To:', 'प्रेषित:') }}</strong> {{ m.submitted_to }}</p>
+        <p class="text-sm text-muted">{{ m.submission_date.strftime('%d %b %Y') }}</p>
+        <p>{{ bi(m.summary_en, m.summary_hi) }}</p>
+      </div>
+      {% endfor %}
+    </div>
+
+    <h2 class="section-title mt-3">{{ bi('Government Response Tracker', 'सरकारी प्रतिक्रिया ट्रैकर') }}</h2>
+    <div class="table-wrap mt-2">
+      <table>
+        <thead>
+          <tr>
+            <th>{{ bi('Authority', 'प्राधिकरण') }}</th>
+            <th>{{ bi('Reference No.', 'संदर्भ संख्या') }}</th>
+            <th>{{ bi('Date', 'दिनांक') }}</th>
+            <th>{{ bi('Status', 'स्थिति') }}</th>
+            <th>{{ bi('Summary', 'सारांश') }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for r in responses %}
+          <tr>
+            <td><strong>{{ r.authority }}</strong></td>
+            <td class="font-mono text-sm">{{ r.reference_number }}</td>
+            <td>{{ r.response_date.strftime('%d %b %Y') }}</td>
+            <td><span class="badge badge-emerald">{{ r.status }}</span></td>
+            <td class="text-sm">{{ bi(r.summary_en, r.summary_hi) }}</td>
+          </tr>
+          {% else %}
+          <tr><td colspan="5" class="text-muted">No official responses logged yet.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Connect With Us | {{ org_name }}{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="container">
+    <span class="badge badge-emerald">OFFICIAL CHANNELS</span>
+    <h1 class="mt-1">{{ bi('Connect With Us — Official Social Media Hub', 'हमसे जुड़ें — आधिकारिक सोशल मीडिया हब') }}</h1>
+    <p>{{ bi('Follow verified channels for UPPSC transparency updates, court summaries, and public circulars.', 'UPPSC पारदर्शिता अपडेट, न्यायालय सारांश और परिपत्रों के लिए सत्यापित चैनलों से जुड़ें।') }}</p>
+  </div>
+</div>
+
+<section class="section section-lavender">
+  <div class="container">
+    <div class="grid grid-3">
+      {% for ch in channels %}
+      <div class="card card-accent card-interactive">
+        <span class="badge badge-emerald">{{ ch.platform }} {% if ch.is_official %}&middot; Official{% endif %}</span>
+        <h3 class="mt-1">{{ ch.handle_or_name }}</h3>
+        <p>{{ bi(ch.description_en, ch.description_hi) }}</p>
+        <a href="{{ safe_http_url(ch.url) }}" target="_blank" rel="noopener noreferrer" class="btn btn-blue btn-sm">Open Channel ↗</a>
+      </div>
+      {% else %}
+      <p class="text-muted">Official social channels will be listed here.</p>
+      {% endfor %}
+    </div>
+
+    <div class="card card-amber mt-3">
+      <h3>{{ bi('Direct Institutional Channels', 'प्रत्यक्ष संस्थागत संपर्क') }}</h3>
+      <p>{{ bi('For submitting recruitment documents or grievance inquiries, please use the structured Report Your Case portal so you receive a verifiable tracking ID.', 'दस्तावेज़ या शिकायत दर्ज करने हेतु कृपया "अपना मामला दर्ज करें" पोर्टल का उपयोग करें ताकि आपको सत्यापन योग्य ट्रैकिंग आईडी प्राप्त हो सके।') }}</p>
+      <div class="btn-group">
+        <a href="/report-case/" class="btn btn-primary">{{ t('nav_report') }}</a>
+        <a href="/membership/" class="btn btn-teal">{{ t('nav_membership') }}</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

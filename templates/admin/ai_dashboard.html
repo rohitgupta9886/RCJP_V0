@@ -1,0 +1,329 @@
+{% extends "base.html" %}
+{% block title %}AI Knowledge Centre &amp; Admin Console | {{ org_name }}{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="container">
+    <span class="badge badge-amber">ADMIN AI WORKSPACE &bull; HUMAN-IN-THE-LOOP GOVERNANCE</span>
+    <h1 class="mt-1">{{ bi('AI Knowledge Centre & Workflow Operations', 'AI ज्ञान केंद्र एवं कार्यप्रवाह प्रबंधन') }}</h1>
+    <p><a href="/admin/" class="btn btn-secondary btn-sm">&larr; Back to Main Admin Portal</a></p>
+  </div>
+</div>
+
+<section class="section section-soft-blue">
+  <div class="container">
+    <!-- Overview Metrics (Section 15) -->
+    <div class="grid grid-4 mb-2">
+      <div class="stat-card stat-indigo">
+        <div class="stat-value">{{ overview.total_queries }}</div>
+        <div class="stat-label">Total Queries ({{ overview.active_conversations }} active chats, {{ overview.failed_workflows }} failed)</div>
+      </div>
+      <div class="stat-card stat-teal">
+        <div class="stat-value">{{ overview.verified_documents }}/{{ overview.documents_processed }}</div>
+        <div class="stat-label">Verified Docs ({{ overview.pending_document_approvals }} pending)</div>
+      </div>
+      <div class="stat-card stat-purple">
+        <div class="stat-value">{{ overview.pending_report_approvals }} / {{ overview.pending_grievance_reviews }}</div>
+        <div class="stat-label">Pending Reports / Grievance Reviews</div>
+      </div>
+      <div class="stat-card stat-coral">
+        <div class="stat-value">${{ overview.estimated_cost_usd }}</div>
+        <div class="stat-label">Est. Spend ({{ overview.total_tokens }} tokens)</div>
+      </div>
+    </div>
+
+    <div id="admin-ai-feedback" class="callout callout-success" style="display:none;"></div>
+
+    <!-- 1. AI Knowledge Centre (Upload + Curate + Verify + Index) -->
+    <div class="grid grid-2 mb-3">
+      <div class="card card-accent">
+        <h2>1. AI Knowledge Centre — Ingest Document / URL</h2>
+        <form id="kc-upload-form">
+          <div class="grid grid-2">
+            <div class="form-group">
+              <label for="kc-title">Document Title</label>
+              <input type="text" id="kc-title" name="title" required placeholder="e.g. UPPSC Office Memorandum 9 Jan 2020">
+            </div>
+            <div class="form-group">
+              <label for="kc-type">Document Type</label>
+              <select id="kc-type" name="document_type">
+                <option value="court_judgment">Court Judgment</option>
+                <option value="government_order">Government Order</option>
+                <option value="recruitment_notification">Recruitment Notification</option>
+                <option value="statute_explainer">Statute / Act</option>
+                <option value="circular">Circular / Memorandum</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid grid-2">
+            <div class="form-group">
+              <label for="kc-auth">Issuing Authority</label>
+              <input type="text" id="kc-auth" name="issuing_authority" required placeholder="Allahabad High Court / UPPSC">
+            </div>
+            <div class="form-group">
+              <label for="kc-nature">Legal Nature</label>
+              <select id="kc-nature" name="legal_nature">
+                <option value="single_judge_under_appeal">Single Judge (Under Appeal)</option>
+                <option value="division_bench">Division Bench Judgment</option>
+                <option value="interim_stay">Interim Stay</option>
+                <option value="supreme_court_judgment">Supreme Court Judgment</option>
+                <option value="government_order">Government Order</option>
+                <option value="statute">Statute</option>
+                <option value="pending_litigation">Pending Litigation</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid grid-2">
+            <div class="form-group">
+              <label for="kc-rec">Recruitment Name</label>
+              <input type="text" id="kc-rec" name="recruitment_name" placeholder="UPPSC PCS 2024">
+            </div>
+            <div class="form-group">
+              <label for="kc-url">Official Source URL</label>
+              <input type="url" id="kc-url" name="official_url" placeholder="https://uppsc.up.nic.in/...">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="kc-file">PDF File (optional, max 5MB)</label>
+            <input type="file" id="kc-file" name="file" accept=".pdf">
+          </div>
+          <div class="form-group">
+            <label for="kc-text">Or Paste Verified Text</label>
+            <textarea id="kc-text" name="raw_text" rows="2"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-sm">Upload to Verification Queue</button>
+        </form>
+      </div>
+
+      <div class="card card-emerald">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <h2>Verified &amp; Pending Documents</h2>
+          {% if is_admin %}
+          <button type="button" id="sync-corpus-btn" class="btn btn-teal btn-sm">Sync Platform Corpus</button>
+          {% endif %}
+        </div>
+        <div style="max-height: 400px; overflow-y:auto;">
+          <table style="width:100%; border-collapse:collapse;" class="text-sm mt-1">
+            <thead>
+              <tr>
+                <th style="text-align:left; padding:6px;">Document</th>
+                <th style="text-align:left; padding:6px;">Status</th>
+                <th style="text-align:left; padding:6px;">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for d in documents %}
+              <tr style="border-top:1px solid #E2E8F0;">
+                <td style="padding:6px;"><strong>{{ d.title }}</strong><br><span class="text-muted">{{ d.document_type }} &middot; {{ d.legal_nature }}</span></td>
+                <td style="padding:6px;"><span class="badge">{{ d.status }}</span></td>
+                <td style="padding:6px;">
+                  {% if not d.is_verified and (is_reviewer or is_admin) %}
+                    <button type="button" class="btn btn-primary btn-sm doc-verify-btn" data-id="{{ d.id }}">Verify</button>
+                  {% endif %}
+                  {% if d.is_verified and d.status != 'indexed' %}
+                    <button type="button" class="btn btn-teal btn-sm doc-index-btn" data-id="{{ d.id }}">Index</button>
+                  {% endif %}
+                  {% if d.status != 'archived' %}
+                    <button type="button" class="btn btn-secondary btn-sm doc-archive-btn" data-id="{{ d.id }}">Archive</button>
+                  {% endif %}
+                </td>
+              </tr>
+              {% else %}
+              <tr><td colspan="3" class="text-muted">No documents ingested yet.</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. Document Analyzer & Multi-Doc Compare + 3. Grievance Review Queue -->
+    <div class="grid grid-2 mb-3">
+      <div class="card card-purple">
+        <h2>2. Document Analyzer &amp; Comparison</h2>
+        <form id="doc-analyze-form" class="mb-2">
+          <div class="form-group">
+            <label for="da-title">Document Title</label>
+            <input type="text" id="da-title" required placeholder="Judgment / GO Title">
+          </div>
+          <div class="form-group">
+            <label for="da-text">Excerpt / Order Text</label>
+            <textarea id="da-text" rows="2" required placeholder="Paste judgment or GO text for 15-node analysis..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-purple btn-sm">Analyze Document (HITL Queue)</button>
+        </form>
+        <hr style="margin:1rem 0; border-color:#E2E8F0;">
+        <form id="doc-compare-form">
+          <div class="form-group">
+            <label for="dc-ids">Compare Documents (select 2+)</label>
+            <select id="dc-ids" multiple size="3">
+              {% for d in documents %}
+                <option value="{{ d.id }}">#{{ d.id }} {{ d.title[:55] }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="dc-q">Comparison Question</label>
+            <input type="text" id="dc-q" value="Does the newer order modify the earlier judicial ruling or leave questions unresolved?">
+          </div>
+          <button type="submit" class="btn btn-secondary btn-sm">Compare Selected Documents</button>
+        </form>
+        <pre id="doc-compare-out" class="text-sm mt-1" style="white-space:pre-wrap; display:none; background:#FAF9F6; padding:0.75rem;"></pre>
+      </div>
+
+      <div class="card card-amber">
+        <h2>3. Pending Approvals &amp; Grievance Review</h2>
+        <h3>Pending Reports, News &amp; Memorandums</h3>
+        <ul class="text-sm mb-2">
+          {% for r in reports %}
+          <li style="margin-bottom:8px; border-top:1px solid #E2E8F0; padding-top:6px;">
+            <strong>#{{ r.id }} {{ r.title }}</strong> ({{ r.report_type }}) &mdash; <span class="badge">{{ r.approval_status }}</span>
+            {% if r.approval_status == 'pending_review' and (is_reviewer or is_admin) %}
+              <button type="button" class="btn btn-primary btn-sm rep-review-btn" data-id="{{ r.id }}" data-approve="true">Approve</button>
+              <button type="button" class="btn btn-secondary btn-sm rep-review-btn" data-id="{{ r.id }}" data-approve="false">Reject</button>
+            {% endif %}
+            {% if r.report_type == 'petition_memorandum' %}
+              <a href="/api/v1/ai/petitions/memorandum/{{ r.id }}/pdf" class="btn btn-teal btn-sm">PDF</a>
+            {% endif %}
+          </li>
+          {% else %}
+          <li class="text-muted">No reports yet.</li>
+          {% endfor %}
+        </ul>
+
+        <h3>Candidate AI Grievance Drafts</h3>
+        <ul class="text-sm">
+          {% for g in grievance_drafts %}
+          <li style="margin-bottom:8px; border-top:1px solid #E2E8F0; padding-top:6px;">
+            <strong>Draft #{{ g.id }}</strong> ({{ g.language | upper }}) &mdash; <span class="badge">{{ g.status }}</span>
+            {% if g.status == 'pending_review' and (is_reviewer or is_admin) %}
+              <button type="button" class="btn btn-primary btn-sm grv-review-btn" data-id="{{ g.id }}" data-approve="true">Finalize</button>
+              <button type="button" class="btn btn-secondary btn-sm grv-review-btn" data-id="{{ g.id }}" data-approve="false">Reject</button>
+            {% endif %}
+          </li>
+          {% else %}
+          <li class="text-muted">No candidate AI grievance drafts.</li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+
+    <!-- 4. Content Assistant, Petition/Memorandum & News Monitor -->
+    <div class="grid grid-3 mb-3">
+      <div class="card">
+        <h3>4. Bilingual Content Assistant</h3>
+        <form id="content-gen-form">
+          <div class="form-group">
+            <label for="cg-task">Task</label>
+            <select id="cg-task">
+              <option value="translate_en_hi">Translate EN -> HI</option>
+              <option value="translate_hi_en">Translate HI -> EN</option>
+              <option value="simplify_legal">Simplify Legal Doc</option>
+              <option value="legal_article">Legal Awareness Article</option>
+              <option value="generate_faq">Generate FAQ</option>
+              <option value="press_release">Press Release</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="cg-tone">Tone</label>
+            <select id="cg-tone">
+              <option value="institutional">Institutional</option>
+              <option value="formal">Formal</option>
+              <option value="legal">Legal</option>
+              <option value="educational">Educational</option>
+              <option value="public_awareness">Public Awareness</option>
+              <option value="concise">Concise</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="cg-src">Source Material</label>
+            <textarea id="cg-src" rows="2" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-sm">Draft for Approval</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h3>5. AI Petition &amp; Memorandum</h3>
+        <form id="petition-memo-form">
+          <div class="form-group">
+            <label for="pm-topic">Memorandum Topic</label>
+            <input type="text" id="pm-topic" required placeholder="UPPSC Stage-Wise Migration Transparency">
+          </div>
+          <div class="form-group">
+            <label for="pm-to">Addressed To</label>
+            <input type="text" id="pm-to" required value="UPPSC & Government of Uttar Pradesh">
+          </div>
+          <button type="submit" class="btn btn-teal btn-sm">Generate Versioned Draft</button>
+        </form>
+        <div id="pm-result" class="text-sm mt-1"></div>
+      </div>
+
+      <div class="card">
+        <h3>6. Official News Monitor</h3>
+        <form id="news-mon-form">
+          <div class="form-group">
+            <label for="nm-title">Update Headline</label>
+            <input type="text" id="nm-title" required placeholder="Allahabad HC Special Appeal Listing">
+          </div>
+          <div class="form-group">
+            <label for="nm-url">Permitted Official URL</label>
+            <input type="url" id="nm-url" placeholder="https://www.allahabadhighcourt.in/...">
+          </div>
+          <div class="form-group">
+            <label for="nm-body">Summary Text</label>
+            <textarea id="nm-body" rows="2" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-secondary btn-sm">Queue Verified Update</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- 7. AI Settings / Module Toggles & Workflow Execution History -->
+    <div class="grid grid-2">
+      <div class="card card-accent">
+        <h2>7. AI Module Controls &amp; Settings</h2>
+        <ul class="text-sm">
+          {% for m in modules %}
+          <li style="margin-bottom:8px; display:flex; justify-content:space-between; align-items:center;">
+            <span><strong>{{ m.display_name }}</strong> ({{ m.primary_provider }} / {{ m.model_tier }})</span>
+            {% if is_admin %}
+            <button type="button" class="btn btn-sm mod-toggle-btn {% if m.is_enabled %}btn-teal{% else %}btn-secondary{% endif %}" data-mod="{{ m.module_name }}" data-enabled="{{ 'true' if m.is_enabled else 'false' }}">
+              {{ 'Enabled' if m.is_enabled else 'Disabled' }}
+            </button>
+            {% else %}
+            <span class="badge">{{ 'Enabled' if m.is_enabled else 'Disabled' }}</span>
+            {% endif %}
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>8. Recent Workflow Executions &amp; Usage</h2>
+        <div style="max-height:300px; overflow-y:auto;">
+          <table style="width:100%; border-collapse:collapse;" class="text-sm">
+            <thead>
+              <tr><th style="text-align:left; padding:4px;">Workflow</th><th>Status</th><th>Model</th><th>Cost</th></tr>
+            </thead>
+            <tbody>
+              {% for e in executions %}
+              <tr style="border-top:1px solid #E2E8F0;">
+                <td style="padding:4px;">{{ e.workflow_name }}</td>
+                <td><span class="badge">{{ e.status }}</span></td>
+                <td>{{ e.provider_used }} / {{ e.model_used }}</td>
+                <td>${{ e.estimated_cost_usd }}</td>
+              </tr>
+              {% else %}
+              <tr><td colspan="4" class="text-muted">No executions recorded yet.</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script src="/static/js/admin_ai.js?v=20261210" defer></script>
+{% endblock %}

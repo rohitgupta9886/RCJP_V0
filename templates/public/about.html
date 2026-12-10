@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}About Us | {{ org_name }}{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="container">
+    <span class="badge badge-amber">INSTITUTIONAL MISSION &amp; LEGAL CLARITY</span>
+    <h1 class="mt-1">{{ bi('About RESERVED CATEGORY JANTA PARTY', 'RESERVED CATEGORY JANTA PARTY के बारे में') }}</h1>
+    <p>{{ org_tagline }} &mdash; {{ t('platform_subtitle') }}</p>
+  </div>
+</div>
+
+<section class="section section-ivory">
+  <div class="container">
+    <div class="callout callout-warning">
+      <strong>{{ bi('Important Legal Distinction:', 'महत्वपूर्ण विधिक स्पष्टीकरण:') }}</strong>
+      {{ bi(
+        'This platform advocates lawful and transparent application of constitutional reservation and merit-migration rules in UPPSC recruitments. Its public-information, research, and membership functions do NOT imply that RESERVED CATEGORY JANTA PARTY is an officially registered political party unless formal registration with the Election Commission is completed.',
+        'यह मंच UPPSC भर्तियों में संवैधानिक आरक्षण एवं मेरिट माइग्रेशन नियमों के विधिसम्मत व पारदर्शी अनुपालन की वकालत करता है। इसकी जन-जागरूकता व सदस्यता सेवाएं यह नहीं दर्शातीं कि यह एक औपचारिक रूप से पंजीकृत राजनीतिक दल है, जब तक कि निर्वाचन आयोग के समक्ष पंजीकरण पूर्ण न हो जाए।'
+      ) }}
+    </div>
+
+    <div class="grid grid-2 mt-3">
+      <div class="card card-accent">
+        <h3>{{ bi('Our Mission & Principles', 'हमारा उद्देश्य एवं सिद्धांत') }}</h3>
+        <p>{{ bi('1. Evidence-based constitutional and statutory awareness in Hindi and English.', '1. हिंदी एवं अंग्रेजी में प्रमाण-आधारित संवैधानिक व विधिक जागरूकता।') }}</p>
+        <p>{{ bi('2. Centralized tracking of UPPSC advertisements, cutoffs, Supreme Court & Allahabad High Court orders, and Government Orders.', '2. UPPSC विज्ञापनों, कटऑफ, न्यायालय निर्णयों एवं शासनादेशों का केंद्रीकृत संकलन।') }}</p>
+        <p>{{ bi('3. Responsible collection of candidate grievances and voluntary public representations.', '3. अभ्यर्थियों की शिकायतों एवं स्वैच्छिक जन-अभ्यावेदनों का उत्तरदायी संकलन।') }}</p>
+      </div>
+      <div class="card card-emerald">
+        <h3>{{ bi('Editorial & Legal Accuracy Policy', 'संपादकीय एवं विधिक सटीकता नीति') }}</h3>
+        <p>{{ bi('We distinguish clearly between settled Supreme Court constitutional ratios, state statutory text (U.P. Act No. 4 of 1994), and disputed stage-wise issues currently pending judicial review.', 'हम स्थापित संवैधानिक नज़ीरों, राज्य अधिनियम (यूपी अधिनियम 4, 1994) और न्यायिक समीक्षाधीन विवादित बिंदुओं के बीच स्पष्ट अंतर बनाए रखते हैं।') }}</p>
+        <p>{{ bi('Illustrative numerical examples are always labeled as illustrative and never presented as official UPPSC results.', 'संख्यात्मक उदाहरण सदैव उदाहरणात्मक के रूप में चिह्नित किए जाते हैं।') }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-soft-blue">
+  <div class="container">
+    <span class="section-kicker kicker-indigo">{{ bi('Regional Coordination', 'क्षेत्रीय समन्वय') }}</span>
+    <h2 class="section-title">{{ bi('District Volunteer Network & Coordinators', 'जिला स्वयंसेवक नेटवर्क एवं समन्वयक') }}</h2>
+    <p class="section-sub">{{ bi('Verified regional coordination desks supporting aspirants with document guidance.', 'दस्तावेज़ी मार्गदर्शन में अभ्यर्थियों की सहायता करने वाले सत्यापित जिला समन्वयक।') }}</p>
+    <div class="grid grid-3 mt-2">
+      {% for d in districts %}
+      <div class="card card-purple card-interactive">
+        <span class="badge badge-blue">{{ d.district_name }}</span>
+        <h3 class="mt-1">{{ d.coordinator_name }}</h3>
+        <p class="text-sm">{{ d.role_title }}</p>
+        <p class="text-sm"><strong>Email:</strong> {{ d.email }}</p>
+        {% if d.phone_masked %}<p class="text-sm"><strong>Phone:</strong> {{ d.phone_masked }}</p>{% endif %}
+      </div>
+      {% else %}
+      <p class="text-muted">No district contacts published yet.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

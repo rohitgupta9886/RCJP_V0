@@ -1,0 +1,38 @@
+# Environment & Secrets (NEVER commit .env or private keys)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Databases & Runtime Storage
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+var/
+uploads/
+*.log
+
+# Python & Testing Artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+env/
+*.egg-info/
+dist/
+build/
+
+# IDE & OS Files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

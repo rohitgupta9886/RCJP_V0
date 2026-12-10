@@ -1,0 +1,83 @@
+<div class="callout callout-warning">
+  <strong>{{ bi('Illustrative Result:', 'उदाहरणात्मक परिणाम:') }}</strong>
+  {{ bi(sim.disclaimer_en, sim.disclaimer_hi) }}
+</div>
+
+<div class="grid grid-3 mb-2">
+  <div class="stat-card stat-coral">
+    <div class="stat-value">{{ sim.open_cutoff | int }}</div>
+    <div class="stat-label">{{ bi('Open Cutoff', 'ओपन कटऑफ') }}</div>
+  </div>
+  <div class="stat-card stat-indigo">
+    <div class="stat-value">{{ sim.open_filled }} / {{ sim.open_vacancies }}</div>
+    <div class="stat-label">{{ bi('Illustrative Open Seats Filled', 'भरी गई उदाहरणात्मक ओपन सीटें') }}</div>
+  </div>
+  <div class="stat-card stat-teal">
+    <div class="stat-value">{{ sim.mrc_migrated_count }}</div>
+    <div class="stat-label">{{ bi('Eligible MRC Migrated', 'ओपन में विचारित MRC') }}</div>
+  </div>
+</div>
+
+{% set max_score = (sim.results | map(attribute='marks') | max | default(150)) %}
+{% set chart_scale = max_score if max_score > sim.open_cutoff else sim.open_cutoff %}
+{% set safe_scale = chart_scale if chart_scale > 0 else 150 %}
+{% set cutoff_pct = ((sim.open_cutoff / safe_scale) * 90) | round(1) %}
+
+<div class="sim-chart" aria-label="Visual score comparison against open cutoff">
+  <div class="flex-between mb-1">
+    <strong class="text-sm">{{ bi('Visual Merit Comparison vs. Illustrative Open Cutoff', 'उदाहरणात्मक ओपन कटऑफ के सापेक्ष अंक तुलना') }}</strong>
+    <span class="badge badge-crimson">{{ bi('Cutoff Line', 'कटऑफ रेखा') }} ({{ sim.open_cutoff | int }})</span>
+  </div>
+  {% for r in sim.results %}
+  {% set bar_pct = ((r.marks / safe_scale) * 90) | round(1) %}
+  <div class="sim-row">
+    <div class="text-sm"><strong>{{ r.name }}</strong> <span class="badge badge-slate">{{ r.category }}</span></div>
+    <div class="sim-track">
+      <div class="sim-cutoff-marker" style="left: {{ cutoff_pct }}%;" title="Open Cutoff {{ sim.open_cutoff | int }}"></div>
+      <div
+        class="sim-bar-fill {% if 'MRC' in r.allocation_pool %}fill-teal{% elif 'Conditional' in r.allocation_pool %}fill-purple{% elif 'Open' in r.allocation_pool %}fill-indigo{% else %}fill-saffron{% endif %}"
+        style="width: {{ bar_pct }}%;"
+      ></div>
+    </div>
+    <div class="text-sm font-mono text-right"><strong>{{ r.marks | int }}</strong></div>
+  </div>
+  {% endfor %}
+</div>
+
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>{{ bi('Candidate', 'अभ्यर्थी') }}</th>
+        <th>{{ bi('Category', 'श्रेणी') }}</th>
+        <th>{{ bi('Marks', 'अंक') }}</th>
+        <th>{{ bi('Illustrative Pool', 'उदाहरणात्मक आवंटन') }}</th>
+        <th>{{ bi('Legal Explanation', 'विधिक व्याख्या') }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for r in sim.results %}
+      <tr>
+        <td><strong>{{ r.name }}</strong></td>
+        <td><span class="badge badge-slate">{{ r.category }}</span></td>
+        <td><strong>{{ r.marks | int }}</strong></td>
+        <td>
+          {% if 'MRC' in r.allocation_pool %}
+            <span class="badge badge-emerald">{{ r.allocation_pool }}</span>
+          {% elif 'Conditional' in r.allocation_pool %}
+            <span class="badge badge-purple">{{ r.allocation_pool }}</span>
+          {% else %}
+            <span class="badge badge-blue">{{ r.allocation_pool }}</span>
+          {% endif %}
+        </td>
+        <td class="text-sm">{{ bi(r.explanation_en, r.explanation_hi) }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<div class="callout callout-success mt-2">
+  <strong>{{ bi('How Reserved Vacancies Are Adjusted:', 'आरक्षित रिक्तियों का समायोजन कैसे होता है:') }}</strong>
+  {{ bi(sim.reserved_vacancies_freed_note_en, sim.reserved_vacancies_freed_note_hi) }}
+</div>

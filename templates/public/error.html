@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Error {{ code }} | {{ org_name }}{% endblock %}
+{% block content %}
+<section class="section section-soft-blue">
+  <div class="container container-sm">
+    <div class="card card-amber">
+      <span class="badge badge-amber">HTTP {{ code }}</span>
+      <h1 class="mt-1">Error {{ code }}</h1>
+      <p>{{ message }}</p>
+      <a href="/" class="btn btn-primary">Return Home</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

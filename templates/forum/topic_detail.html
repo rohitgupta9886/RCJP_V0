@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}{{ topic.title }} | {{ org_name }}{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="container">
+    <span class="badge badge-amber">{{ topic.category }}</span>
+    <h1 class="mt-1">{{ topic.title }}</h1>
+  </div>
+</div>
+
+<section class="section section-ivory">
+  <div class="container container-md">
+    {% if reported %}
+      <div class="callout callout-warning">{{ bi('Post reported to moderators.', 'पोस्ट मॉडरेटर्स को रिपोर्ट कर दी गई है।') }}</div>
+    {% endif %}
+
+    <div class="card card-accent mb-2">
+      <p>{{ topic.body }}</p>
+      <p class="text-sm text-muted">Posted by {{ topic.author.full_name if topic.author else 'Member' }} on {{ topic.created_at.strftime('%d %b %Y') }}</p>
+    </div>
+
+    <h3>{{ bi('Replies', 'उत्तर') }} ({{ posts | length }})</h3>
+    {% for post in posts %}
+    <div class="card mb-2">
+      <p>{{ post.body }}</p>
+      <div class="flex-between">
+        <span class="text-sm text-muted">{{ post.author.full_name if post.author else 'Member' }} &middot; {{ post.created_at.strftime('%d %b %Y') }}</span>
+        {% if current_user %}
+        <form method="post" action="/forum/posts/{{ post.id }}/report">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+          <button type="submit" class="btn btn-secondary btn-sm">Report</button>
+        </form>
+        {% endif %}
+      </div>
+    </div>
+    {% else %}
+    <p class="text-muted">No replies yet.</p>
+    {% endfor %}
+
+    {% if current_user and not topic.is_locked %}
+    <div class="card card-amber mt-2">
+      <h3>{{ bi('Post a Reply', 'उत्तर लिखें') }}</h3>
+      <form method="post" action="/forum/topics/{{ topic.id }}/reply">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <div class="form-group">
+          <textarea name="body" rows="3" minlength="3" required placeholder="Share respectful, evidence-based thoughts..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">{{ bi('Submit Reply', 'उत्तर जमा करें') }}</button>
+      </form>
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}
